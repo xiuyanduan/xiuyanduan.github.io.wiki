@@ -1,4 +1,4 @@
-[Hexo](https:  hexo.io )
+[Hexo](https://hexo.io/)
 ```roboconf
 # Hexo Configuration
 ## Docs: http://hexo.io/docs/configuration.html
