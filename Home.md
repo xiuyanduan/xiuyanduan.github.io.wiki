@@ -5,3 +5,5 @@ Backup of the xiuyanduan.github.io.
 
 # articles
 1. MySQL-forget-password
+1. [[MySQL-forget-password|MySQL-forget-password]]
+1. test
