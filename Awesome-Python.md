@@ -1,4 +1,5 @@
-```title: Awesome Python
+```
+title: Awesome Python
 date: 2016-01-08
 tags:
 - Python
