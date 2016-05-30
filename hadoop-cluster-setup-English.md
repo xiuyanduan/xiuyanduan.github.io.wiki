@@ -136,6 +136,7 @@ Parameter  | Value  | Notes
 `dfs.namenode.handler.count` | 100  | More NameNode server threads to handle RPCs from large number of DataNodes.  
   
   * Configurations for DataNode:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `dfs.datanode.data.dir` | Comma separated list of paths on the local filesystem of a `DataNode` where it should store its blocks.  | If his is a comma-delimited list of directories, then data will be stored in all named directories, typically on different devices.  
