@@ -145,7 +145,6 @@ Parameter  | Value  | Notes
   * `etc/hadoop/yarn-site.xml`
 
   * Configurations for ResourceManager and NodeManager:
-
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.acl.enable` | `true` / `false` | Enable ACLs? Defaults to _false_.  
