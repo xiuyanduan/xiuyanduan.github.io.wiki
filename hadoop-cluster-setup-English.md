@@ -158,51 +158,30 @@ Parameter  | Value  | Notes
 `yarn.resourcemanager.address` | `ResourceManager` host:port for clients to submit jobs.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
 `yarn.resourcemanager.scheduler.address` | `ResourceManager` host:port for ApplicationMasters to talk to Scheduler to obtain resources.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
 `yarn.resourcemanager.resource-tracker.address` | `ResourceManager` host:port for NodeManagers.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
-`yarn.resourcemanager.admin.address` | `ResourceManager` host:port for
-administrative commands.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.`yarn.resourcemanager.webapp.address` | `ResourceManager` web-ui host:port.  |_host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.`yarn.resourcemanager.hostname` | `ResourceManager` host.  | _host_ Single
-hostname that can be set in place of setting all `yarn.resourcemanager*address` resources. Results in default ports for ResourceManager components.  `yarn.resourcemanager.scheduler.class` | `ResourceManager` Scheduler class.  |`CapacityScheduler` (recommended), `FairScheduler` (also recommended), or
-`FifoScheduler`  `yarn.scheduler.minimum-allocation-mb` | Minimum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs  
-`yarn.scheduler.maximum-allocation-mb` | Maximum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs `yarn.resourcemanager.nodes.include-path` / `yarn.resourcemanager.nodes
-.exclude-path` | List of permitted/excluded NodeManagers.  | If necessary, use
-these files to control the list of allowable NodeManagers.    
+`yarn.resourcemanager.admin.address` | `ResourceManager` host:port for administrative commands.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.
+`yarn.resourcemanager.webapp.address` | `ResourceManager` web-ui host:port.  |_host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.
+`yarn.resourcemanager.hostname` | `ResourceManager` host.  | _host_ Single hostname that can be set in place of setting all `yarn.resourcemanager*address` resources. Results in default ports for ResourceManager components.  
+`yarn.resourcemanager.scheduler.class` | `ResourceManager` Scheduler class.  |`CapacityScheduler` (recommended), `FairScheduler` (also recommended), or `FifoScheduler`  
+`yarn.scheduler.minimum-allocation-mb` | Minimum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs  
+`yarn.scheduler.maximum-allocation-mb` | Maximum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs 
+`yarn.resourcemanager.nodes.include-path` / `yarn.resourcemanager.nodes.exclude-path` | List of permitted/excluded NodeManagers.  | If necessary, use these files to control the list of allowable NodeManagers.    
   * Configurations for NodeManager:
 Parameter  | Value  | Notes  
 ---|---|---  
-`yarn.nodemanager.resource.memory-mb` | Resource i.e. available physical
-memory, in MB, for given `NodeManager` | Defines total available resources on
-the `NodeManager` to be made available to running containers  
-`yarn.nodemanager.vmem-pmem-ratio` | Maximum ratio by which virtual memory
-usage of tasks may exceed physical memory  | The virtual memory usage of each
-task may exceed its physical memory limit by this ratio. The total amount of
-virtual memory used by tasks on the NodeManager may exceed its physical memory
-usage by this ratio.  
-`yarn.nodemanager.local-dirs` | Comma-separated list of paths on the local
-filesystem where intermediate data is written.  | Multiple paths help spread
-disk i/o.  
-`yarn.nodemanager.log-dirs` | Comma-separated list of paths on the local
-filesystem where logs are written.  | Multiple paths help spread disk i/o.  
-`yarn.nodemanager.log.retain-seconds` | _10800_ | Default time (in seconds) to
-retain log files on the NodeManager Only applicable if log-aggregation is
-disabled.  
-`yarn.nodemanager.remote-app-log-dir` | _/logs_ | HDFS directory where the
-application logs are moved on application completion. Need to set appropriate
-permissions. Only applicable if log-aggregation is enabled.  
-`yarn.nodemanager.remote-app-log-dir-suffix` | _logs_ | Suffix appended to the
-remote log dir. Logs will be aggregated to ${yarn.nodemanager.remote-app-log-
-dir}/${user}/${thisParam} Only applicable if log-aggregation is enabled.  
-`yarn.nodemanager.aux-services` | mapreduce_shuffle  | Shuffle service that
-needs to be set for Map Reduce applications.  
+`yarn.nodemanager.resource.memory-mb` | Resource i.e. available physical memory, in MB, for given `NodeManager` | Defines total available resources on the `NodeManager` to be made available to running containers  
+`yarn.nodemanager.vmem-pmem-ratio` | Maximum ratio by which virtual memory usage of tasks may exceed physical memory  | The virtual memory usage of each task may exceed its physical memory limit by this ratio. The total amount of virtual memory used by tasks on the NodeManager may exceed its physical memory usage by this ratio.  
+`yarn.nodemanager.local-dirs` | Comma-separated list of paths on the local filesystem where intermediate data is written.  | Multiple paths help spread disk i/o.  
+`yarn.nodemanager.log-dirs` | Comma-separated list of paths on the local filesystem where logs are written.  | Multiple paths help spread disk i/o.  
+`yarn.nodemanager.log.retain-seconds` | _10800_ | Default time (in seconds) to retain log files on the NodeManager Only applicable if log-aggregation is disabled.  
+`yarn.nodemanager.remote-app-log-dir` | _/logs_ | HDFS directory where the application logs are moved on application completion. Need to set appropriate permissions. Only applicable if log-aggregation is enabled.  
+`yarn.nodemanager.remote-app-log-dir-suffix` | _logs_ | Suffix appended to the remote log dir. Logs will be aggregated to ${yarn.nodemanager.remote-app-log-dir}/${user}/${thisParam} Only applicable if log-aggregation is enabled.  
+`yarn.nodemanager.aux-services` | mapreduce_shuffle  | Shuffle service that needs to be set for Map Reduce applications.  
   
   * Configurations for History Server (Needs to be moved elsewhere):
 Parameter  | Value  | Notes  
 ---|---|---  
-`yarn.log-aggregation.retain-seconds` | _-1_ | How long to keep aggregation
-logs before deleting them. -1 disables. Be careful, set this too small and you
-will spam the name node.  
-`yarn.log-aggregation.retain-check-interval-seconds` | _-1_ | Time between
-checks for aggregated log retention. If set to 0 or a negative value then the
-value is computed as one-tenth of the aggregated log retention time. Be
-careful, set this too small and you will spam the name node.  
+`yarn.log-aggregation.retain-seconds` | _-1_ | How long to keep aggregation logs before deleting them. -1 disables. Be careful, set this too small and you will spam the name node.  
+`yarn.log-aggregation.retain-check-interval-seconds` | _-1_ | Time between checks for aggregated log retention. If set to 0 or a negative value then the value is computed as one-tenth of the aggregated log retention time. Be careful, set this too small and you will spam the name node.  
   
   * `etc/hadoop/mapred-site.xml`
 
@@ -212,29 +191,20 @@ Parameter  | Value  | Notes
 ---|---|---  
 `mapreduce.framework.name` | yarn  | Execution framework set to Hadoop YARN.  
 `mapreduce.map.memory.mb` | 1536  | Larger resource limit for maps.  
-`mapreduce.map.java.opts` | -Xmx1024M  | Larger heap-size for child jvms of
-maps.  
+`mapreduce.map.java.opts` | -Xmx1024M  | Larger heap-size for child jvms of maps.  
 `mapreduce.reduce.memory.mb` | 3072  | Larger resource limit for reduces.  
-`mapreduce.reduce.java.opts` | -Xmx2560M  | Larger heap-size for child jvms of
-reduces.  
-`mapreduce.task.io.sort.mb` | 512  | Higher memory-limit while sorting data
-for efficiency.  
-`mapreduce.task.io.sort.factor` | 100  | More streams merged at once while
-sorting files.  
-`mapreduce.reduce.shuffle.parallelcopies` | 50  | Higher number of parallel
-copies run by reduces to fetch outputs from very large number of maps.  
+`mapreduce.reduce.java.opts` | -Xmx2560M  | Larger heap-size for child jvms of reduces.  
+`mapreduce.task.io.sort.mb` | 512  | Higher memory-limit while sorting data for efficiency.  
+`mapreduce.task.io.sort.factor` | 100  | More streams merged at once while sorting files.  
+`mapreduce.reduce.shuffle.parallelcopies` | 50  | Higher number of parallel copies run by reduces to fetch outputs from very large number of maps.  
   
   * Configurations for MapReduce JobHistory Server:
 Parameter  | Value  | Notes  
 ---|---|---  
-`mapreduce.jobhistory.address` | MapReduce JobHistory Server _host:port_ |
-Default port is 10020.  
-`mapreduce.jobhistory.webapp.address` | MapReduce JobHistory Server Web UI
-_host:port_ | Default port is 19888.  
-`mapreduce.jobhistory.intermediate-done-dir` | /mr-history/tmp  | Directory
-where history files are written by MapReduce jobs.  
-`mapreduce.jobhistory.done-dir` | /mr-history/done  | Directory where history
-files are managed by the MR JobHistory Server.  
+`mapreduce.jobhistory.address` | MapReduce JobHistory Server _host:port_ |Default port is 10020.  
+`mapreduce.jobhistory.webapp.address` | MapReduce JobHistory Server Web UI_host:port_ | Default port is 19888.  
+`mapreduce.jobhistory.intermediate-done-dir` | /mr-history/tmp  | Directory where history files are written by MapReduce jobs.  
+`mapreduce.jobhistory.done-dir` | /mr-history/done  | Directory where history files are managed by the MR JobHistory Server.  
   
 ## Monitoring Health of NodeManagers
 
@@ -261,14 +231,10 @@ script in `etc/hadoop/yarn-site.xml`.
 
 Parameter  | Value  | Notes  
 ---|---|---  
-`yarn.nodemanager.health-checker.script.path` | Node health script  | Script
-to check for node's health status.  
-`yarn.nodemanager.health-checker.script.opts` | Node health script options  |
-Options for script to check for node's health status.  
-`yarn.nodemanager.health-checker.script.interval-ms` | Node health script
-interval  | Time interval for running health script.  
-`yarn.nodemanager.health-checker.script.timeout-ms` | Node health script
-timeout interval  | Timeout for health script execution.  
+`yarn.nodemanager.health-checker.script.path` | Node health script  | Script to check for node's health status.  
+`yarn.nodemanager.health-checker.script.opts` | Node health script options  |Options for script to check for node's health status.  
+`yarn.nodemanager.health-checker.script.interval-ms` | Node health script interval  | Time interval for running health script.  
+`yarn.nodemanager.health-checker.script.timeout-ms` | Node health script timeout interval  | Timeout for health script execution.  
   
 The health checker script is not supposed to give ERROR if only some of the
 local disks become bad. NodeManager has the ability to periodically check the
