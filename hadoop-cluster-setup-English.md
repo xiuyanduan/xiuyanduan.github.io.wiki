@@ -5,8 +5,7 @@
 This document describes how to install and configure Hadoop clusters ranging
 from a few nodes to extremely large clusters with thousands of nodes. To play
 with Hadoop, you may first want to install it on a single machine (see [Single
-Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/SingleCluster.html)).
+Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)).
 
 This document does not cover advanced topics such as
 [Security](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
