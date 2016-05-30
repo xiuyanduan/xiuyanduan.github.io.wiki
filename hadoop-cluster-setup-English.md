@@ -232,6 +232,7 @@ displayed on the web interface.
 
 The following parameters can be used to control the node health monitoring
 script in `etc/hadoop/yarn-site.xml`.
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.nodemanager.health-checker.script.path` | Node health script  | Script to check for node's health status.  
