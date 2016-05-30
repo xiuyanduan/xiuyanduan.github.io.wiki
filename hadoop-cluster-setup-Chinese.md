@@ -19,22 +19,17 @@
 
 集群中剩下的服务器均是DataNode和NodeManager，它们是slaves。
 
-## Configuring Hadoop in Non-Secure Mode
+## Non-Secure模式下配置Hadoop
 
-Hadoop's Java configuration is driven by two types of important configuration
-files:
+Hadoop的Java配置包括两类重要的配置文件
 
-  * Read-only default configuration - `core-default.xml`, `hdfs-default.xml`, `yarn-default.xml` and `mapred-default.xml`.
+  * 默认只读配置 - `core-default.xml`, `hdfs-default.xml`, `yarn-default.xml` and `mapred-default.xml`.
 
-  * Site-specific configuration - `etc/hadoop/core-site.xml`, `etc/hadoop/hdfs-site.xml`, `etc/hadoop/yarn-site.xml` and `etc/hadoop/mapred-site.xml`.
+  * Site-specific配置 - `etc/hadoop/core-site.xml`, `etc/hadoop/hdfs-site.xml`, `etc/hadoop/yarn-site.xml` and `etc/hadoop/mapred-site.xml`.
 
-Additionally, you can control the Hadoop scripts found in the bin/ directory
-of the distribution, by setting site-specific values via the `etc/hadoop
-/hadoop-env.sh` and `etc/hadoop/yarn-env.sh`.
+另外，可以通过设置`etc/hadoop/hadoop-env.sh` and `etc/hadoop/yarn-env.sh`中的site-specific值来控制分布式集群bin/目录下的Hadoop脚本。
 
-To configure the Hadoop cluster you will need to configure the `environment`
-in which the Hadoop daemons execute as well as the `configuration parameters`
-for the Hadoop daemons.
+为了配置Hadoop集群，需要设置Hadoop daemons运行时需要的环境变量
 
 HDFS daemons are NameNode, SecondaryNameNode, and DataNode. YARN damones are
 ResourceManager, NodeManager, and WebAppProxy. If MapReduce is to be used,
