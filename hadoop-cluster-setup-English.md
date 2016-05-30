@@ -145,6 +145,7 @@ Parameter  | Value  | Notes
   * `etc/hadoop/yarn-site.xml`
 
   * Configurations for ResourceManager and NodeManager:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.acl.enable` | `true` / `false` | Enable ACLs? Defaults to _false_.  
@@ -152,6 +153,7 @@ Parameter  | Value  | Notes
 `yarn.log-aggregation-enable` | _false_ | Configuration to enable or disable log aggregation  
   
   * Configurations for ResourceManager:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.resourcemanager.address` | `ResourceManager` host:port for clients to submit jobs.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
@@ -165,6 +167,7 @@ Parameter  | Value  | Notes
 `yarn.scheduler.maximum-allocation-mb` | Maximum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs 
 `yarn.resourcemanager.nodes.include-path` / `yarn.resourcemanager.nodes.exclude-path` | List of permitted/excluded NodeManagers.  | If necessary, use these files to control the list of allowable NodeManagers.    
   * Configurations for NodeManager:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.nodemanager.resource.memory-mb` | Resource i.e. available physical memory, in MB, for given `NodeManager` | Defines total available resources on the `NodeManager` to be made available to running containers  
@@ -177,6 +180,7 @@ Parameter  | Value  | Notes
 `yarn.nodemanager.aux-services` | mapreduce_shuffle  | Shuffle service that needs to be set for Map Reduce applications.  
   
   * Configurations for History Server (Needs to be moved elsewhere):
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `yarn.log-aggregation.retain-seconds` | _-1_ | How long to keep aggregation logs before deleting them. -1 disables. Be careful, set this too small and you will spam the name node.  
@@ -185,6 +189,7 @@ Parameter  | Value  | Notes
   * `etc/hadoop/mapred-site.xml`
 
   * Configurations for MapReduce Applications:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `mapreduce.framework.name` | yarn  | Execution framework set to Hadoop YARN.  
@@ -197,6 +202,7 @@ Parameter  | Value  | Notes
 `mapreduce.reduce.shuffle.parallelcopies` | 50  | Higher number of parallel copies run by reduces to fetch outputs from very large number of maps.  
   
   * Configurations for MapReduce JobHistory Server:
+
 Parameter  | Value  | Notes  
 ---|---|---  
 `mapreduce.jobhistory.address` | MapReduce JobHistory Server _host:port_ |Default port is 10020.  
