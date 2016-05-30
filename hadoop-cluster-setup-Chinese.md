@@ -32,23 +32,18 @@ Hadoop的Java配置包括两类重要的配置文件
 为了配置Hadoop集群，需要设置Hadoop daemons运行时需要的环境变量
 
 HDFS daemons are NameNode, SecondaryNameNode, and DataNode. YARN damones are
-ResourceManager, NodeManager, and WebAppProxy. If MapReduce is to be used,
-then the MapReduce Job History Server will also be running. For large
-installations, these are generally running on separate hosts.
+ResourceManager, NodeManager, and WebAppProxy. 如果使用MapReduce，那么MapReduce Job History Server也需要运行。大规模集群下，通常都运行在专门的服务器上。
 
-### Configuring Environment of Hadoop Daemons
+### 配置Hadoop Daemons运行环境
 
-Administrators should use the `etc/hadoop/hadoop-env.sh` and optionally the
-`etc/hadoop/mapred-env.sh` and `etc/hadoop/yarn-env.sh` scripts to do site-
-specific customization of the Hadoop daemons' process environment.
+管理员应用使用 `etc/hadoop/hadoop-env.sh` 并选择性使用`etc/hadoop/mapred-env.sh`和`etc/hadoop/yarn-env.sh` 脚本以设置Hadoop daemon进程的 site-specific环境
 
-At the very least, you must specify the `JAVA_HOME` so that it is correctly
-defined on each remote node.
+至少需要指定`JAVA_HOME`，以保证在每一个远程节点上正常运行。
 
-Administrators can configure individual daemons using the configuration
-options shown below in the table:
+管理员可以使用下表配置各个daemons
 
-Daemon  | Environment Variable  
+
+Daemon  | 环境变量 
 ---|---  
 NameNode  | HADOOP_NAMENODE_OPTS  
 DataNode  | HADOOP_DATANODE_OPTS  
@@ -58,26 +53,22 @@ NodeManager  | YARN_NODEMANAGER_OPTS
 WebAppProxy  | YARN_PROXYSERVER_OPTS  
 Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_OPTS  
   
-For example, To configure Namenode to use parallelGC, the following statement
-should be added in hadoop-env.sh :
+例如，为了配置Namenode使用parallelGC，以下表述应该加入到hadoop-env.sh :
 
     
     
       export HADOOP_NAMENODE_OPTS="-XX:+UseParallelGC"
     
 
-See `etc/hadoop/hadoop-env.sh` for other examples.
+参考`etc/hadoop/hadoop-env.sh` 获取其它例子。
 
-Other useful configuration parameters that you can customize include:
+其它重要的配置变量包括：
 
-  * `HADOOP_PID_DIR` \- The directory where the daemons' process id files are stored.
-  * `HADOOP_LOG_DIR` \- The directory where the daemons' log files are stored. Log files are automatically created if they don't exist.
-  * `HADOOP_HEAPSIZE` / `YARN_HEAPSIZE` \- The maximum amount of heapsize to use, in MB e.g. if the varibale is set to 1000 the heap will be set to 1000MB. This is used to configure the heap size for the daemon. By default, the value is 1000. If you want to configure the values separately for each deamon you can use.
+  * `HADOOP_PID_DIR` \- daemon id 文件的存放路径
+  * `HADOOP_LOG_DIR` \- daemon日志文件的存放路径。日志文件如果不存在会在运行时自动创建。
+  * `HADOOP_HEAPSIZE` / `YARN_HEAPSIZE` \- 最大使用heapsize值，单位MB，例如该变量设置为1000，则heap被设置为1000MB。用于daemon的heap设置。默认值为1000，可以每个deamon单独配置。
 
-In most cases, you should specify the `HADOOP_PID_DIR` and `HADOOP_LOG_DIR`
-directories such that they can only be written to by the users that are going
-to run the hadoop daemons. Otherwise there is the potential for a symlink
-attack.
+通过情况下，应该将`HADOOP_PID_DIR` 和`HADOOP_LOG_DIR`设置成只有启动hadoop的有写权限的路径，否则容易遭受链接攻击
 
 It is also traditional to configure `HADOOP_PREFIX` in the system-wide shell
 environment configuration. For example, a simple script inside
