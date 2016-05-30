@@ -263,8 +263,7 @@ Many Hadoop components are rack-aware and take advantage of the network
 topology for performance and safety. Hadoop daemons obtain the rack
 information of the slaves in the cluster by invoking an administrator
 configured module. See the [Rack
-Awareness](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/RackAwareness.html) documentation for more specific information.
+Awareness](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/RackAwareness.html) documentation for more specific information.
 
 It is highly recommended configuring rack awareness prior to starting HDFS.
 
@@ -315,8 +314,7 @@ _hdfs_:
     
 
 If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/SingleCluster.html)), all of the HDFS processes can be started with a
+Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)), all of the HDFS processes can be started with a
 utility script. As _hdfs_:
 
     
@@ -349,8 +347,7 @@ each of them:
     
 
 If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/SingleCluster.html)), all of the YARN processes can be started with a
+Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)), all of the YARN processes can be started with a
 utility script. As _yarn_:
 
     
