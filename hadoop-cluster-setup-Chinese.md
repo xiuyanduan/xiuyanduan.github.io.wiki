@@ -87,13 +87,12 @@ NodeManager  | YARN_NODEMANAGER_HEAPSIZE
 WebAppProxy  | YARN_PROXYSERVER_HEAPSIZE  
 Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE  
   
-### Configuring the Hadoop Daemons
+### 配置Hadoop Daemons
 
-This section deals with important parameters to be specified in the given
-configuration files:
+这一小节描述了下述文件的重要变量：
   * `etc/hadoop/core-site.xml`
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `fs.defaultFS` | NameNode URI  | hdfs://host:port/
 `io.file.buffer.size` | 131072  | Size of read/write buffer used in SequenceFiles.  
@@ -102,7 +101,7 @@ Parameter  | Value  | Notes
 
   * Configurations for NameNode:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `dfs.namenode.name.dir` | Path on the local filesystem where the NameNode stores the namespace and transactions logs persistently.  | If this is a comma-delimited list of directories then the name table is replicated in all of the directories, for redundancy. 
 `dfs.hosts` / `dfs.hosts.exclude` | List of permitted/excluded DataNodes.  |If necessary, use these files to control the list of allowable datanodes.  
@@ -111,7 +110,7 @@ Parameter  | Value  | Notes
   
   * Configurations for DataNode:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `dfs.datanode.data.dir` | Comma separated list of paths on the local filesystem of a `DataNode` where it should store its blocks.  | If his is a comma-delimited list of directories, then data will be stored in all named directories, typically on different devices.  
   
@@ -119,7 +118,7 @@ Parameter  | Value  | Notes
 
   * Configurations for ResourceManager and NodeManager:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `yarn.acl.enable` | `true` / `false` | Enable ACLs? Defaults to _false_.  
 `yarn.admin.acl` | Admin ACL  | ACL to set admins on the cluster. ACLs are of for _comma-separated-usersspacecomma-separated-groups_. Defaults to special value of ***** which means _anyone_. Special value of just _space_ means no one has access.  
@@ -127,7 +126,7 @@ Parameter  | Value  | Notes
   
   * Configurations for ResourceManager:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `yarn.resourcemanager.address` | `ResourceManager` host:port for clients to submit jobs.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
 `yarn.resourcemanager.scheduler.address` | `ResourceManager` host:port for ApplicationMasters to talk to Scheduler to obtain resources.  | _host:port_ If set, overrides the hostname set in `yarn.resourcemanager.hostname`.  
@@ -141,7 +140,7 @@ Parameter  | Value  | Notes
 `yarn.resourcemanager.nodes.include-path` / `yarn.resourcemanager.nodes.exclude-path` | List of permitted/excluded NodeManagers.  | If necessary, use these files to control the list of allowable NodeManagers.    
   * Configurations for NodeManager:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注 
 ---|---|---  
 `yarn.nodemanager.resource.memory-mb` | Resource i.e. available physical memory, in MB, for given `NodeManager` | Defines total available resources on the `NodeManager` to be made available to running containers  
 `yarn.nodemanager.vmem-pmem-ratio` | Maximum ratio by which virtual memory usage of tasks may exceed physical memory  | The virtual memory usage of each task may exceed its physical memory limit by this ratio. The total amount of virtual memory used by tasks on the NodeManager may exceed its physical memory usage by this ratio.  
@@ -154,7 +153,7 @@ Parameter  | Value  | Notes
   
   * Configurations for History Server (Needs to be moved elsewhere):
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `yarn.log-aggregation.retain-seconds` | _-1_ | How long to keep aggregation logs before deleting them. -1 disables. Be careful, set this too small and you will spam the name node.  
 `yarn.log-aggregation.retain-check-interval-seconds` | _-1_ | Time between checks for aggregated log retention. If set to 0 or a negative value then the value is computed as one-tenth of the aggregated log retention time. Be careful, set this too small and you will spam the name node.  
@@ -163,7 +162,7 @@ Parameter  | Value  | Notes
 
   * Configurations for MapReduce Applications:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `mapreduce.framework.name` | yarn  | Execution framework set to Hadoop YARN.  
 `mapreduce.map.memory.mb` | 1536  | Larger resource limit for maps.  
@@ -176,43 +175,30 @@ Parameter  | Value  | Notes
   
   * Configurations for MapReduce JobHistory Server:
 
-Parameter  | Value  | Notes  
+变量名| 值| 备注
 ---|---|---  
 `mapreduce.jobhistory.address` | MapReduce JobHistory Server _host:port_ |Default port is 10020.  
 `mapreduce.jobhistory.webapp.address` | MapReduce JobHistory Server Web UI_host:port_ | Default port is 19888.  
 `mapreduce.jobhistory.intermediate-done-dir` | /mr-history/tmp  | Directory where history files are written by MapReduce jobs.  
 `mapreduce.jobhistory.done-dir` | /mr-history/done  | Directory where history files are managed by the MR JobHistory Server.  
   
-## Monitoring Health of NodeManagers
+## 监控NodeManagers健康状态
 
-Hadoop provides a mechanism by which administrators can configure the
-NodeManager to run an administrator supplied script periodically to determine
-if a node is healthy or not.
+Hadoop提供一个机制，管理员可以通过配置NodeManager运行一个定期提供一个节点是否健康的脚本。
 
-Administrators can determine if the node is in a healthy state by performing
-any checks of their choice in the script. If the script detects the node to be
-in an unhealthy state, it must print a line to standard output beginning with
-the string ERROR. The NodeManager spawns the script periodically and checks
-its output. If the script's output contains the string ERROR, as described
-above, the node's status is reported as `unhealthy` and the node is black-
-listed by the ResourceManager. No further tasks will be assigned to this node.
-However, the NodeManager continues to run the script, so that if the node
-becomes healthy again, it will be removed from the blacklisted nodes on the
-ResourceManager automatically. The node's health along with the output of the
-script, if it is unhealthy, is available to the administrator in the
-ResourceManager web interface. The time since the node was healthy is also
-displayed on the web interface.
+管理员通过脚本检测节点的健康状态。如果脚本检测节点不健康，必须以ERROR开头打印到标准输出文件。NodeManager大量产生定期脚本并检测它们的输出。如果脚本的输出包含ERROR，如上所述，节点的状态被报告为`unhealthy`，节点被ResourceManager列为黑名单中，不再有更多的任务派发到该节点。然后，NodeManager继续运行脚本，如果该节点恢复健康，ResourceManager将它被从黑名单中自动移除。节点的健康状态均在脚本的输出中，如果不健康，管理员在ResourceManager的web界面中可以查看。不健康的时长也可以web界面中展示。
 
-The following parameters can be used to control the node health monitoring
-script in `etc/hadoop/yarn-site.xml`.
+在`etc/hadoop/yarn-site.xml`中，以下变量值可以用来控制监控节点的健康程度
 
-Parameter  | Value  | Notes  
+
+变量名| 值| 备注
 ---|---|---  
 `yarn.nodemanager.health-checker.script.path` | Node health script  | Script to check for node's health status.  
 `yarn.nodemanager.health-checker.script.opts` | Node health script options  |Options for script to check for node's health status.  
 `yarn.nodemanager.health-checker.script.interval-ms` | Node health script interval  | Time interval for running health script.  
 `yarn.nodemanager.health-checker.script.timeout-ms` | Node health script timeout interval  | Timeout for health script execution.  
   
+
 The health checker script is not supposed to give ERROR if only some of the
 local disks become bad. NodeManager has the ability to periodically check the
 health of the local disks (specifically checks nodemanager-local-dirs and
