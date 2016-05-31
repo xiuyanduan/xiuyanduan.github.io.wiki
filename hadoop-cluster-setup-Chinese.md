@@ -276,98 +276,88 @@ Hadoop在Apache通用日志框架下使用[Apache log4j](http://logging.apache.o
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemon.sh --config $HADOOP_CONF_DIR start proxyserver
     
 
-If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)), all of the YARN processes can be started with a
-utility script. As _yarn_:
+如果`etc/hadoop/slaves`和ssh免认证已经配置好（参见 [Single Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)），所有的YARN进程可以通过以下脚本启动。作为_yarn_:
+
 
     
     
     [yarn]$ $HADOOP_PREFIX/sbin/start-yarn.sh
     
 
-Start the MapReduce JobHistory Server with the following command, run on the
-designated server as _mapred_:
+
+使用下列命令启动MapReduce JobHistory服务，用作_mapred_:
 
     
     
     [mapred]$ $HADOOP_PREFIX/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver
     
 
-### Hadoop Shutdown
+### 关闭Hadoop
 
-Stop the NameNode with the following command, run on the designated NameNode
-as _hdfs_:
+使用下列命令关闭用作_hdfs_的NameNode：
+
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/hadoop-daemon.sh --config $HADOOP_CONF_DIR --script hdfs stop namenode
     
 
-Run a script to stop a DataNode as _hdfs_:
+使用脚本停止_hdfs_的DataNode：
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/hadoop-daemons.sh --config $HADOOP_CONF_DIR --script hdfs stop datanode
     
 
-If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/SingleCluster.html)), all of the HDFS processes may be stopped with a
-utility script. As _hdfs_:
+如果`etc/hadoop/slaves`和ssh免认证已经配置好（参见 [Single Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)），所有的HDFS进程可以通过以下脚本停止。作为_hdfs_:
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/stop-dfs.sh
     
 
-Stop the ResourceManager with the following command, run on the designated
-ResourceManager as _yarn_:
+使用下列命令关闭指定节点用作_yarn_的ResourceManager:
+
 
     
     
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemon.sh --config $HADOOP_CONF_DIR stop resourcemanager
     
 
-Run a script to stop a NodeManager on a slave as _yarn_:
+使用_yarn_脚本在slave停止NodeManager: 
 
     
     
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemons.sh --config $HADOOP_CONF_DIR stop nodemanager
     
 
-If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-
-common/SingleCluster.html)), all of the YARN processes can be stopped with a
-utility script. As _yarn_:
+如果`etc/hadoop/slaves`和ssh免认证已经配置好（参见 [Single Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)），所有的YARN进程可以通过_yarn_脚本停止:
 
     
     
     [yarn]$ $HADOOP_PREFIX/sbin/stop-yarn.sh
     
 
-Stop the WebAppProxy server. Run on the WebAppProxy server as _yarn_. If
-multiple servers are used with load balancing it should be run on each of
-them:
+停止WebAppProxy服务，通过_yarn_运行WebAppProxy ，如果多台服务器使用负载均衡，以下命令要在每一台运行：
 
     
     
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemon.sh --config $HADOOP_CONF_DIR stop proxyserver
     
 
-Stop the MapReduce JobHistory Server with the following command, run on the
-designated server as _mapred_:
+使用下述命令停止MapReduce JobHistory服务，在指定节点上用作_mapred_运行：
 
     
     
     [mapred]$ $HADOOP_PREFIX/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR stop historyserver
     
 
-## Web Interfaces
+## Web接口
 
-Once the Hadoop cluster is up and running check the web-ui of the components
-as described below:
+Hadoop集群搭建成功后可以通过下表检验web接口
 
-Daemon  | Web Interface  | Notes  
+
+Daemon  | Web 接口| 备注
 ---|---|---  
 NameNode  | <http://nn_host:port/> | Default HTTP port is 50070.  
 ResourceManager  | <http://rm_host:port/> | Default HTTP port is 8088.  
