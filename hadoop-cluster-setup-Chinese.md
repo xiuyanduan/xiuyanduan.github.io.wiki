@@ -199,107 +199,77 @@ Hadoop提供一个机制，管理员可以通过配置NodeManager运行一个定
 `yarn.nodemanager.health-checker.script.timeout-ms` | Node health script timeout interval  | Timeout for health script execution.  
   
 
-The health checker script is not supposed to give ERROR if only some of the
-local disks become bad. NodeManager has the ability to periodically check the
-health of the local disks (specifically checks nodemanager-local-dirs and
-nodemanager-log-dirs) and after reaching the threshold of number of bad
-directories based on the value set for the config property yarn.nodemanager
-.disk-health-checker.min-healthy-disks, the whole node is marked unhealthy and
-this info is sent to resource manager also. The boot disk is either raided or
-a failure in the boot disk is identified by the health checker script.
+如果只是本地磁盘出现故障，健康检测脚本不支持提示ERROR。NodeManager有能力定期检测磁盘的健康度（尤其是nodemanager-local-dirs和nodemanager-log-dirs），在坏的目录数量达到阈值（由yarn.nodemanager.disk-health-checker.min-healthy-disks决定）时，节点会被标记为不健康并将该信息发送到资源管理器resource manager。一个可能性是磁盘被搜查了，另外一种可能是健康监测脚本查出了一个故障。
 
-## Slaves File
+## Slaves文件
 
-List all slave hostnames or IP addresses in your `etc/hadoop/slaves` file, one
-per line. Helper scripts (described below) will use the `etc/hadoop/slaves`
-file to run commands on many hosts at once. It is not used for any of the
-Java-based Hadoop configuration. In order to use this functionality, ssh
-trusts (via either passphraseless ssh or some other means, such as Kerberos)
-must be established for the accounts used to run Hadoop.
+在`etc/hadoop/slaves`文件写出所有slave的hostname或者IP地址，每一个一行。Helper scripts（如下所述）使用`etc/hadoop/slaves`文件在各服务器上立刻执行脚本。它并不使用任何基于Java的Hadoop配置。为了正常使用，运行Hadoop的用户各服务器之间需要ssh免认证（服务器之间ssh免认证，或其它手段，例如Kerberos）
 
-## Hadoop Rack Awareness
+## Hadoop机架感知
 
-Many Hadoop components are rack-aware and take advantage of the network
-topology for performance and safety. Hadoop daemons obtain the rack
-information of the slaves in the cluster by invoking an administrator
-configured module. See the [Rack
-Awareness](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/RackAwareness.html) documentation for more specific information.
+许多Hadoop组成是机架感知的，通过网络拓扑达到性能和安全性的优势。Hadoop进程通过管理员配置模块获取集群中slave的信息。参考[Rack Awareness](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/RackAwareness.html) 获取更多信息
 
-It is highly recommended configuring rack awareness prior to starting HDFS.
+强烈推荐在启动HDFS之前配置机架感知。
 
-## Logging
+## 日志
 
-Hadoop uses the [Apache log4j](http://logging.apache.org/log4j/2.x/) via the
-Apache Commons Logging framework for logging. Edit the
-`etc/hadoop/log4j.properties` file to customize the Hadoop daemons' logging
-configuration (log-formats and so on).
+Hadoop在Apache通用日志框架下使用[Apache log4j](http://logging.apache.org/log4j/2.x/)记录日志。编辑`etc/hadoop/log4j.properties`更改配置（例如日志格式等）
 
-## Operating the Hadoop Cluster
+## 操作Hadoop集群
 
-Once all the necessary configuration is complete, distribute the files to the
-`HADOOP_CONF_DIR` directory on all the machines. This should be the same
-directory on all machines.
+一旦完成所有必须的配置，将所有的配置文件放到`HADOOP_CONF_DIR`目录下，这个目录在所有服务器应该相同。
 
-In general, it is recommended that HDFS and YARN run as separate users. In the
-majority of installations, HDFS processes execute as 'hdfs'. YARN is typically
-using the 'yarn' account.
+通常来说，推荐HDFS和YARN使用单独的用户运行。大多数的安装中，HDFS进程使用hdfs用户，YARN使用yarn用户
 
-### Hadoop Startup
+### 启动Hadoop
 
-To start a Hadoop cluster you will need to start both the HDFS and YARN
-cluster.
+启动Hadoop集群需要将HDFS和YARN都启动。
 
-The first time you bring up HDFS, it must be formatted. Format a new
-distributed filesystem as _hdfs_:
+第一次启动HDFS，必须格式化。格式化成为一个分布式文件系统_hdfs_:
 
     
     
     [hdfs]$ $HADOOP_PREFIX/bin/hdfs namenode -format <cluster_name>
     
 
-Start the HDFS NameNode with the following command on the designated node as
-_hdfs_:
+在指定节点使用以下命令将HDFS NameNode启动为_hdfs_:
+
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/hadoop-daemon.sh --config $HADOOP_CONF_DIR --script hdfs start namenode
     
 
-Start a HDFS DataNode with the following command on each designated node as
-_hdfs_:
+在指定节点使用以下命令将HDFS DataNode启动为_hdfs_: 
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/hadoop-daemons.sh --config $HADOOP_CONF_DIR --script hdfs start datanode
     
 
-If `etc/hadoop/slaves` and ssh trusted access is configured (see [Single Node
-Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)), all of the HDFS processes can be started with a
-utility script. As _hdfs_:
+如果`etc/hadoop/slaves`和ssh免认证已经配置好（参见 [Single Node Setup](http://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html)），所有的HDFS进程可以通过以下脚本启动。作为_hdfs_:
 
     
     
     [hdfs]$ $HADOOP_PREFIX/sbin/start-dfs.sh
     
 
-Start the YARN with the following command, run on the designated
-ResourceManager as _yarn_:
+使用下列命令启动YARN，在指定节点上作为_yarn_运行：
+
 
     
     
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemon.sh --config $HADOOP_CONF_DIR start resourcemanager
     
 
-Run a script to start a NodeManager on each designated host as _yarn_:
+使用脚本在指定host上启动NodeManager用作_yarn_运行：
 
     
     
     [yarn]$ $HADOOP_YARN_HOME/sbin/yarn-daemons.sh --config $HADOOP_CONF_DIR start nodemanager
     
 
-Start a standalone WebAppProxy server. Run on the WebAppProxy server as
-_yarn_. If multiple servers are used with load balancing it should be run on
-each of them:
+启动一个单独的WebAppProxy服务器，用作_yarn_运行。如果多台服务器使用负载均衡，该服务将在它们每一台运行：
 
     
     
