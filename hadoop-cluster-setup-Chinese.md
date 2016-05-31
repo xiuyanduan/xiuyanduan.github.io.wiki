@@ -31,8 +31,7 @@ Hadoop的Java配置包括两类重要的配置文件
 
 为了配置Hadoop集群，需要设置Hadoop daemons运行时需要的环境变量
 
-HDFS daemons are NameNode, SecondaryNameNode, and DataNode. YARN damones are
-ResourceManager, NodeManager, and WebAppProxy. 如果使用MapReduce，那么MapReduce Job History Server也需要运行。大规模集群下，通常都运行在专门的服务器上。
+HDFS daemons由NameNode, SecondaryNameNode,和DataNode组成. YARN damones由ResourceManager, NodeManager,和WebAppProxy组成. 如果使用MapReduce，那么MapReduce Job History Server也需要运行。大规模集群下，通常都运行在专门的服务器上。
 
 ### 配置Hadoop Daemons运行环境
 
@@ -99,7 +98,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
   
   * `etc/hadoop/hdfs-site.xml`
 
-  * Configurations for NameNode:
+  * 配置NameNode:
 
 变量名| 值| 备注
 ---|---|---  
@@ -108,7 +107,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
 `dfs.blocksize` | 268435456  | HDFS blocksize of 256MB for large file-systems.  
 `dfs.namenode.handler.count` | 100  | More NameNode server threads to handle RPCs from large number of DataNodes.  
   
-  * Configurations for DataNode:
+  * 配置DataNode:
 
 变量名| 值| 备注
 ---|---|---  
@@ -116,7 +115,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
   
   * `etc/hadoop/yarn-site.xml`
 
-  * Configurations for ResourceManager and NodeManager:
+  * 配置ResourceManager和NodeManager:
 
 变量名| 值| 备注
 ---|---|---  
@@ -124,7 +123,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
 `yarn.admin.acl` | Admin ACL  | ACL to set admins on the cluster. ACLs are of for _comma-separated-usersspacecomma-separated-groups_. Defaults to special value of ***** which means _anyone_. Special value of just _space_ means no one has access.  
 `yarn.log-aggregation-enable` | _false_ | Configuration to enable or disable log aggregation  
   
-  * Configurations for ResourceManager:
+  * 配置ResourceManager:
 
 变量名| 值| 备注
 ---|---|---  
@@ -138,7 +137,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
 `yarn.scheduler.minimum-allocation-mb` | Minimum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs  
 `yarn.scheduler.maximum-allocation-mb` | Maximum limit of memory to allocate to each container request at the `Resource Manager`.  | In MBs 
 `yarn.resourcemanager.nodes.include-path` / `yarn.resourcemanager.nodes.exclude-path` | List of permitted/excluded NodeManagers.  | If necessary, use these files to control the list of allowable NodeManagers.    
-  * Configurations for NodeManager:
+  * 配置NodeManager:
 
 变量名| 值| 备注 
 ---|---|---  
@@ -151,7 +150,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
 `yarn.nodemanager.remote-app-log-dir-suffix` | _logs_ | Suffix appended to the remote log dir. Logs will be aggregated to ${yarn.nodemanager.remote-app-log-dir}/${user}/${thisParam} Only applicable if log-aggregation is enabled.  
 `yarn.nodemanager.aux-services` | mapreduce_shuffle  | Shuffle service that needs to be set for Map Reduce applications.  
   
-  * Configurations for History Server (Needs to be moved elsewhere):
+  * 配置History Server (需要移到别处):
 
 变量名| 值| 备注
 ---|---|---  
@@ -160,7 +159,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
   
   * `etc/hadoop/mapred-site.xml`
 
-  * Configurations for MapReduce Applications:
+  * 配置MapReduce应用:
 
 变量名| 值| 备注
 ---|---|---  
@@ -173,7 +172,7 @@ Map Reduce Job History Server  | HADOOP_JOB_HISTORYSERVER_HEAPSIZE
 `mapreduce.task.io.sort.factor` | 100  | More streams merged at once while sorting files.  
 `mapreduce.reduce.shuffle.parallelcopies` | 50  | Higher number of parallel copies run by reduces to fetch outputs from very large number of maps.  
   
-  * Configurations for MapReduce JobHistory Server:
+  * 配置MapReduce JobHistory Server:
 
 变量名| 值| 备注
 ---|---|---  
