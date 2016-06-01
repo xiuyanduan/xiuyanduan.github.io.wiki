@@ -1,0 +1,7 @@
+Hadoop被设计用来处理很大量的数据。通常认为这些数据已经存储在HDFS，或者可以大量复制。然而，很多系统不满足这些假设。这些系统产生大量的数据流需要使用Hadoop结构化、存储、分析，Apache Flume就是被设计用来做这些工作的。
+
+Flume被设计用来将大量数据驱动的数据传入Hadoop，典型应用场景是使用Flume收集银行web服务器的日志，然后将这些日志通常新的汇总文件传入到HDFS处理。通常的传输目的地(在Flume中的sink)是HDFS。然而，Flume足够灵活也能够写入到其他系统，例如HBase和Solr。
+
+为了使用Flume，需要运行Flume _agent_端，这是一个Java的常驻进程，运行_sources_和_sinks_，连接_channels_。Flume中的_sources_产生_events_并将它们传送到_channel_，_channel_会在存储这些_events_直到它们被送到sink中。可以认为_source-channel-sink_结合是一个基本的Flume组成部分。
+
+Flume的安装由收集分布式拓扑结构中运行的客户端组成。处于系统边缘的客户端（例如web服务器）收集数据，转发到负责汇总的客户端，最后存储到最终目的地。
