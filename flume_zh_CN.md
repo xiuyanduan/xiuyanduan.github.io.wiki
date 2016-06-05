@@ -77,3 +77,42 @@ spooling目录将文件按行切割来摄取，每行均产生Flume事件。事�
 # 事务和可靠性
 
 Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中使用分享的事务。上文所述的例子中，spooling目录的source文件中的每一行产生了一个事件。只有事务成功提交之后，source才会将文件标记为完成
+
+## Batching（定量？）
+
+# The HDFS Sink
+
+## 文件格式
+通常来讲，使用二进制格式来存储数据是一个更好的主意，因为它比文本形式占用更少的空间。对HDFS sink来说，文件存储的格式由*hdfs.fileType*和其它的一些参数共同决定
+
+*hdfs.fileType*的默认值为*SequenceFile*，将事件写入到sequence file中,*LongWritable*包括事件的时间(如果*timestamp*头部未设置，则包括当前时间戳），*BytesWritable*值包括事件主体。将*hdfs.writeFormat*设置为*Text*后，可以用Text Writable代替BytesWritable写入到sequence file中
+
+* Fan Out
+*Fan out*是将事件从一个source传输到多个channels，使它们能达到多个sinks的术语。例如下述配置，可以将事件传送到HDFS sink（通过channel1a传到sink1a）和一个日志sink（channel1b传到sink1b）
+```
+agent1.sources = source1
+agent1.sinks = sink1a sink1b
+agent1.channels = channel1a channel1b
+agent1.sources.source1.channels = channel1a channel1b
+agent1.sinks.sink1a.channel = channel1a
+agent1.sinks.sink1b.channel = channel1b
+agent1.sources.source1.type = spooldir
+agent1.sources.source1.spoolDir = /tmp/spooldir
+agent1.sinks.sink1a.type = hdfs
+agent1.sinks.sink1a.hdfs.path = /tmp/flume
+agent1.sinks.sink1a.hdfs.filePrefix = events
+agent1.sinks.sink1a.hdfs.fileSuffix = .log
+agent1.sinks.sink1a.hdfs.fileType = DataStream
+agent1.sinks.sink1b.type = logger
+agent1.channels.channel1a.type = file
+agent1.channels.channel1b.type = memory
+```
+关键改变在于source被配置成传输到多个channels，通过将**agent1.sources.source1.channels**设置成一个channel names之间用空格分隔的列表 ，本例中为channel1a和channel1b。现在，传到logger sink（channel1b）的channel是一个memory channel，因为我们仅为了做测试传输日志事件，并不关心客户端重启时丢失的事件。同样和前述例子相同，每个channel配置一个sink，如下图所示：
+
+## Delivery Guarantees（传输保证）
+Flume从spooling directory source到每一个channel使用分离的事务传送定量的事件。在本例中，通过channel传到HDFS sink使用一个事务，另一个事务传送相同的事件量到logger sink的channel。如果这两个事务有任何一个失败了（例如一个channel已满），则事件将从sources中移出，过段时间再重试。
+
+在本例中，因为我们不在乎是否有事件没有传送到logger sink，所以可以将它的channel设置为一个*optional*的channel，这样如果和它相关的事务失败了，不会导致事件留在source并重试。（注意如果客户端在两个事务均提交完成之前宕机，有关的事件会在客户端重启之后重新传输，即使未提交的事务channel被标记为*optional*）为了达到这个目的，设置source中的*selector.optional*属性，值为用空格分割的channels列表
+```
+agent1.sources.source1.selector.optional = channel1b
+```
