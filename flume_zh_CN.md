@@ -116,3 +116,12 @@ Flume从spooling directory source到每一个channel使用分离的事务传送�
 ```
 agent1.sources.source1.selector.optional = channel1b
 ```
+
+> # near-real-time indexing
+给事件加索引是实践中使用fan out的一个很好示例。一个单独的事件source被发送到HDFS sink（主要的事件仓库，故使用了一个必需的channel）和一个Sola（或者Elasticesarch）sink，建立一个搜索索引（使用可选的channel）。
+MorphlineSolrSink将fileds从Flume事件提取出来将传输到一个Solr文档（使用一个Morphline配置文件），然后载入到一个实时Solr搜索服务中。这个处理过程称作*near real time*，因为只需要几秒就可以将数据处理并展示到搜索结果中。
+
+## 复制和多路选择器
+在通常的fan-our流中，事件被复制到所有的channels——但是更多选择是更可取的，以至一些事件被发送到某个channel，其它事件被发送到其它channel。这可以通过设置source的*multiplexing*选择器实现，也能定义路由规则引导指定的事件头部到channels中，参见[官方文档](http://flume.apache.org/FlumeUserGuide.html)
+
+# 分布式：Agent Tiers
