@@ -185,8 +185,67 @@ agent2.channels.channel2.dataDirs=/tmp/agent2/file-channel/data
 ```
 
 ## 传输保证
+Flume使用事务保证每一份定量的事件从一个source传送到一个channel，再从channel传到sink。在上文中的*Avro sink-source*连接中，事件保证事件从一个客户端传到下一个。
+
+通过Avro sink读取**agent1**的文件*channel*中定量的事件被包括在一整个事务中。只有在Avro sink（同步）确认写到Avro source的RPC成功结束，整个事务才会被提交。
 
 # Sink Groups
+
+一个sink组将多个sinks看作一个整体，如下图，用负载均衡做故障转移。如果第二tier不可用，事件会被发送到另一个第二tier，并可不间断的传送到HDFS
+
+为了配置一个sink组，客户端**sinkgroups**属性设置sink组的名字，然后sink组列出组内所有的sink，包括sink处理的类型，这决定了处理sink的方式。下例展示两个Avro端点的负载均衡配置
+```
+###A Flume configuration for load balancing between two Avro endpoints
+using a sink group
+agent1.sources = source1
+agent1.sinks = sink1a sink1b
+agent1.sinkgroups = sinkgroup1
+agent1.channels = channel1
+agent1.sources.source1.channels = channel1
+agent1.sinks.sink1a.channel = channel1
+agent1.sinks.sink1b.channel = channel1
+agent1.sinkgroups.sinkgroup1.sinks = sink1a sink1b
+agent1.sinkgroups.sinkgroup1.processor.type = load_balance
+agent1.sinkgroups.sinkgroup1.processor.backoff = true
+agent1.sources.source1.type = spooldir
+agent1.sources.source1.spoolDir = /tmp/spooldir
+agent1.sinks.sink1a.type = avro
+agent1.sinks.sink1a.hostname = localhost
+agent1.sinks.sink1a.port = 10000
+agent1.sinks.sink1b.type = avro
+agent1.sinks.sink1b.hostname = localhost
+agent1.sinks.sink1b.port = 10001
+agent1.channels.channel1.type = file
+
+```
+此例定义了两个Avro sinks，**sink1a**和**sink1b**，区别在于连接的Avro端点不同（因为在localhost中运行所有例子，故只有端口不同，在一个分布式系统中，应该host不同，端口相同）。定义了**sinkgroup1**，把它sink连接到**sink1a**和**sink1b**
+
+处理类型被设置为**load_balance**，会在组内的sink尝试传送事件流，使用一个轮询选择机制（可以通过改变**processor.selector**属性来改）。如果一个sink不可用，则会尝试下一个；如果均不可用，事件不会从channel移除，就像单独sink的情况。默认情况下，sink不可用不会被sink处理器记录，所以失败的sink会重新尝试已经在传送的定量的事件。这样是效率低下的，所以设置**processor.backoff**属性改这种行为，使得失败的sink在一个指数增长地中断时间（最大值30秒，由**processor.selector.maxTimeOut**决定）内被列入黑名单
+
+第二tier客户端其中的一个**agent2a**配置如下所示：
+```
+agent2a.sources = source2a
+agent2a.sinks = sink2a
+agent2a.channels = channel2a
+agent2a.sources.source2a.channels = channel2a
+agent2a.sinks.sink2a.channel = channel2a
+agent2a.sources.source2a.type = avro
+agent2a.sources.source2a.bind = localhost
+agent2a.sources.source2a.port = 10000
+agent2a.sinks.sink2a.type = hdfs
+agent2a.sinks.sink2a.hdfs.path = /tmp/flume
+agent2a.sinks.sink2a.hdfs.filePrefix = events-a
+agent2a.sinks.sink2a.hdfs.fileSuffix = .log
+agent2a.sinks.sink2a.hdfs.fileType = DataStream
+agent2a.channels.channel2a.type = file
+```
+**agent2b**的配置文件是相同的，除了Avro source的端口（因为所有例子运行在localhost）和HDFS sink创建的文件前缀。这个文件前缀是确保由second-tier客户端同时创建的HDFS文件不会发生冲突。
+
+在更多情况下，客户端运行在不同的服务器上，hostname可以用来独立区分文件名字通过配置一个host intercepter，包手**%{host}**转义序列在文件路径或前缀中：
+```
+agent2.sinks.sink2.hdfs.filePrefix = events-%{host}
+```
+如下图所示：
 
 # Integrating Flume with Applications
 
