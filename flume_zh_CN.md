@@ -247,8 +247,19 @@ agent2.sinks.sink2.hdfs.filePrefix = events-%{host}
 ```
 如下图所示：
 
-# Integrating Flume with Applications
+# Flumey应用整合
 
-# Component Catalog
+一个Avro source是一个接收Flume事件的RPC端点，能够将一个RPC客户端发送事件到端点，嵌入到任何想要将事件介绍到Flume的应用。
+
+*Flume SDK*是一个模块，提供了Java RpcClient类，用作发送事件对象到一个Avro端点（一个Avro source在Flume客户端上运行，通常在另一个tier）。客户端可以配置为两个端点之间故障处理或负载均衡，Thrift端点（Thrift sources）同样支持。
+
+Flume *embedded agent*提供相似的功能：一个运行在Java应用上的缩减版的Flume客户端。有一个独立的特殊source，通过调用一个叫做*EmbeddedAgent*对象的方法发送Flume **Event**对象；只有Avro sinks支持该特性，但其他sinks可以配置为故障转移或者负载均衡。
+
+SDK和嵌入客户端更多信息参见官方开发者[文档](http://flume.apache.org/FlumeDeveloperGuide.html)
+
+# 组件目录
+
+上文只使用到少量的Flume组件，它还有更多组件简述如下。参考官方[文档](http://flume.apache.org/FlumeUserGuide.html)获得更多信息。
+
 
 # Further Reading
