@@ -293,3 +293,7 @@ Interceptor| Regex filtering| Includes or excludes events by matching the event 
 Interceptor| Static| Sets a fixed header and value on all events.
 Interceptor| Timestamp| Sets a timestamp header containing the time in milliseconds at which the agent processes the event.
 Interceptor| UUID| Sets an id header containing a universally unique identifier on all events. Useful for later deduplication.
+
+# 深入了解
+
+本文只是简述了Flume，了解更多请参阅[Using Flume](http://shop.oreilly.com/product/0636920030348.do)。更多生产中的实践及搭建Hadoop应用请参见[Hadoop Application Architectures](http://shop.oreilly.com/product/0636920033196.do)
