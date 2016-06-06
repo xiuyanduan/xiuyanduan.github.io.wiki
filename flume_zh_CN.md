@@ -289,8 +289,7 @@ Channel| Memory| Stores events in an in-memory queue.
 Interceptor| Host| Sets a host header containing the agent’s hostname or IP address on all events.
 Interceptor| Morphline| Filters events through a Morphline configuration file. Useful for conditionally dropping events or adding headers based on pattern matching or content extraction.
 Interceptor| Regex extractor| Sets headers extracted from the event body as text using a specified regular expression.
-Interceptor| Regex filtering| Includes or excludes events by matching the event body as text against a specified regular
-expression.
+Interceptor| Regex filtering| Includes or excludes events by matching the event body as text against a specified regular expression.
 Interceptor| Static| Sets a fixed header and value on all events.
 Interceptor| Timestamp| Sets a timestamp header containing the time in milliseconds at which the agent processes the event.
 Interceptor| UUID| Sets an id header containing a universally unique identifier on all events. Useful for later deduplication.
