@@ -183,3 +183,13 @@ agent2.channels.channel2.dataDirs=/tmp/agent2/file-channel/data
 ```
 % flume-ng agent --conf-file spool-to-hdfs-tiered.properties --name agent2 ...
 ```
+
+## 传输保证
+
+# Sink Groups
+
+# Integrating Flume with Applications
+
+# Component Catalog
+
+# Further Reading
