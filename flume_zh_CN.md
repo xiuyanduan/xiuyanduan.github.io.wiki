@@ -88,6 +88,7 @@ Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中�
 *hdfs.fileType*的默认值为*SequenceFile*，将事件写入到sequence file中,*LongWritable*包括事件的时间(如果*timestamp*头部未设置，则包括当前时间戳），*BytesWritable*值包括事件主体。将*hdfs.writeFormat*设置为*Text*后，可以用Text Writable代替BytesWritable写入到sequence file中
 
 * Fan Out
+
 *Fan out*是将事件从一个source传输到多个channels，使它们能达到多个sinks的术语。例如下述配置，可以将事件传送到HDFS sink（通过channel1a传到sink1a）和一个日志sink（channel1b传到sink1b）
 ```
 agent1.sources = source1
