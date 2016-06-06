@@ -4,7 +4,7 @@ Flume被设计用来将大量数据驱动的数据传入Hadoop，典型应用场
 
 为了使用Flume，需要运行Flume *agent*端（下文翻译为客户端），这是一个Java的常驻进程，运行*sources*和*sinks*，连接*channels*。Flume中的*sources*产生*events*（以下翻译为事件）并将它们传送到*channel*，*channel*会存储这些*events*直到它们被送到*sink*中。可以认为*source-channel-sink*结合是一个基本的Flume组成部分。
 
-Flume的安装由收集分布式拓扑结构中运行的客户端组成。处于系统边缘的客户端（例如web服务器）收集数据，转发到负责汇总的客户端，最后存储到最终目的地。指定的*sources*和*sinks*客户端被配置用来运行收集工作，实际上使用Flume就是将这个配置放到一起的实践。本文将描述如何搭建Flume拓扑作为Hadoop生态圈的一部分
+Flume的安装由收集分布式拓扑结构中运行的客户端组成。处于系统边缘的客户端（例如web服务器）收集数据，转发到负责汇总的客户端，最后存储到最终目的地。指定的*sources*和*sinks*客户端被配置用来运行收集工作，实际上使用Flume就是将这些配置放到一起的实践。本文将描述如何搭建Flume拓扑作为Hadoop生态圈的一部分
 
 # 安装Flume
 
@@ -30,7 +30,7 @@ Flume客户端可以使用`flume-ng`命令启动，如下所述。
 
 在本例中，Flume客户端运行一个单独的*source-channel-sink*，通过一个Java properties文件配置。配置文件决定了使用*sources*、*sinks*和*channels*的类型，它们是互相关联的。如下例所示：
 ```
-##Flume configuration using a spooling directory source and a logger sink
+# Flume configuration using a spooling directory source and a logger sink
 agent1.sources = source1
 agent1.sinks = sink1
 agent1.channels = channel1
@@ -59,7 +59,7 @@ mkdir /tmp/spooldir
 --conf $FLUME_HOME/conf \
 -Dflume.root.logger=INFO,console
 ```
-如上例中Flume的属性文件需要**-conf-file**指定，客户端的名字必须通过**--name**指定（因Flume可以设置多个客户端，需要指定哪个运行）。**--conf**参数告知Flume寻找它的配置文件，与环境变量类似。
+如上例中Flume的属性文件需要**--conf-file**指定，客户端的名字必须通过**--name**指定（因Flume可以设置多个客户端，需要指定哪个运行）。**--conf**参数告知Flume寻找它的配置文件，与环境变量类似。
 
 在一个新的终端，在spooling目录内新建一个文件，假设这个文件不可改变。为了阻止source读取并改写文件，将内容写入到隐藏文件中。再将文件重命名使source可以读取到：
 ```
@@ -76,7 +76,7 @@ spooling目录将文件按行切割来摄取，每行均产生Flume事件。事�
 
 # 事务和可靠性
 
-Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中使用分享的事务。上文所述的例子中，spooling目录的source文件中的每一行产生了一个事件。只有事务成功提交之后，source才会将文件标记为完成
+Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中使用分享的事务。上文所述的例子中，spooling目录的source文件中的每一行产生了一个事件。只有事务成功提交之后，source才会将文件标记为完成。
 
 ## Batching（定量？）
 
