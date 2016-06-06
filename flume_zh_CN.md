@@ -129,3 +129,56 @@ MorphlineSolrSink将fileds从Flume事件提取出来将传输到一个Solr文档
 
 将Flume客户端事件聚合是由Flume客户端的*tiers*实现的。第一个*tier*收集原始sources（例如web服务器），将它们发送到第二个*tier*的更小的客户端集合，第二*tier*在写入HDFS之前将第一个*tier*的事件聚合。如果source节点足够多，则需要更多的*tiers*
 
+*Tiers*使用一个特殊的sink将事件通过网络发送，一个对应的*source*接收事件。*Avro sink*通过*Avro RPC*将事件发送到运行在另一个Flume客户端的*Avro source*。也有一个*Thrift sink*通过*Thrift RPC*与一个*Thrift source*协同做同样的事。
+
+> 不要被名字困扰：*Avro sinks*和*source*不能够写入（或读取）*Avro files*。它们只用来在客户端的*tiers*分发事件，并且为了这样做它们使用*Avro RPC*沟通（注意此处用词）。如果需要将事件写入到*Avro files*，使用HDFS sink
+
+下列展示了two-tier Flume配置。该配置文件中有两个客户端，分别叫agent1和agent2。一个类型为agent1的客户端运行在第一个tier，有一个*spooldir*源和一个*Avro sink*通过一个文件channel连接。agent2运行在第二个tier，有一个*Avro source*监听**agent1's**的*Avro sink*发送事件的端口。**agent2**的sink使用相同的HDFS sink配置，如上例（The HDFS Sink章节例子）所示
+
+注意在同一台机器上有两个file channels运行，它们被配置指向不同的数据和检查目录（默认在用户的家目录下）。因此，它们不试图将各自的文件写入到对方中。
+
+```
+####A two-tier Flume configuration using a spooling directory source and an
+HDFS sink
+# First-tier agent
+agent1.sources = source1
+agent1.sinks = sink1
+agent1.channels = channel1
+agent1.sources.source1.channels = channel1
+agent1.sinks.sink1.channel = channel1
+agent1.sources.source1.type = spooldir
+agent1.sources.source1.spoolDir = /tmp/spooldir
+agent1.sinks.sink1.type = avro
+agent1.sinks.sink1.hostname = localhost
+agent1.sinks.sink1.port = 10000
+agent1.channels.channel1.type = file
+agent1.channels.channel1.checkpointDir=/tmp/agent1/file-channel/checkpoint
+agent1.channels.channel1.dataDirs=/tmp/agent1/file-channel/data
+# Second-tier agent
+agent2.sources = source2
+agent2.sinks = sink2
+agent2.channels = channel2
+agent2.sources.source2.channels = channel2
+agent2.sinks.sink2.channel = channel2
+agent2.sources.source2.type = avro
+agent2.sources.source2.bind = localhost
+agent2.sources.source2.port = 10000
+agent2.sinks.sink2.type = hdfs
+agent2.sinks.sink2.hdfs.path = /tmp/flume
+agent2.sinks.sink2.hdfs.filePrefix = events
+agent2.sinks.sink2.hdfs.fileSuffix = .log
+agent2.sinks.sink2.hdfs.fileType = DataStream
+agent2.channels.channel2.type = file
+agent2.channels.channel2.checkpointDir=/tmp/agent2/file-channel/checkpoint
+agent2.channels.channel2.dataDirs=/tmp/agent2/file-channel/data
+```
+如下图所示：
+
+每一个客户客户端独立运行，使用相同的**--conf-file**配置文件，但是不同的客户端**--name**变量：
+```
+% flume-ng agent --conf-file spool-to-hdfs-tiered.properties --name agent1 ...
+```
+和
+```
+% flume-ng agent --conf-file spool-to-hdfs-tiered.properties --name agent2 ...
+```
