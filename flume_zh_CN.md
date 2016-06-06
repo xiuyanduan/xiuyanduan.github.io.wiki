@@ -261,5 +261,36 @@ SDK和嵌入客户端更多信息参见官方开发者[文档](http://flume.apac
 
 上文只使用到少量的Flume组件，它还有更多组件简述如下。参考官方[文档](http://flume.apache.org/FlumeUserGuide.html)获得更多信息。
 
-
-# Further Reading
+类别  | 组件| 备注
+---|---|---  
+Source | Avro | Listens on a port for events sent over Avro RPC by an Avro sink or the Flume SDK.  
+Sink | Exec | Runs a Unix command (e.g., tail -F/path/to/file) and converts lines read from standard output into events. Note that this source cannot guarantee delivery of events to the channel; see the spooling directory source or the Flume SDK for better alternatives.
+Sink | HTTP| Listens on a port and converts HTTP requests into events using a pluggable handler (e.g., a JSON handler or binary blob handler).
+Sink | JMS | Reads messages from a JMS queue or topic and converts them into events.
+Sink | Netcat | Listens on a port and converts each line of text into an event.
+Sink | Sequence generator | Generates events from an incrementing counter. Useful for testing.
+Sink | Spooling directory | Reads lines from files placed in a spooling directory and converts them into events.
+Sink | Syslog | Reads lines from syslog and converts them into events.
+Sink | Thrift | Listens on a port for events sent over Thrift RPC by a Thrift sink or the Flume SDK.
+Sink | Twitter | Connects to Twitter’s streaming API (1% of the firehose) and converts tweets into events.
+Sink | Avro | Sends events over Avro RPC to an Avro source.
+Sink | Elasticsearch| Writes events to an Elasticsearch cluster using the Logstash format.
+Sink | File roll | Writes events to the local filesystem.
+Sink | HBase | Writes events to HBase using a choice of serializer.
+Sink | HDFS | Writes events to HDFS in text, sequence file, Avro, or a custom format.
+Sink | IRC | Sends events to an IRC channel.
+Sink | Logger | Logs events at INFO level using SLF4J. Useful for testing.
+Sink | Morphline (Solr) | Runs events through an in-process chain of Morphline commands. Typically used to load data into Solr.
+Sink | Null | Discards all events.
+Sink | Thrift | Sends events over Thrift RPC to a Thrift source
+Channel| File| Stores events in a transaction log stored on the local filesystem.
+Channel| JDBC| Stores events in a database (embedded Derby).
+Channel| Memory| Stores events in an in-memory queue.
+Interceptor| Host| Sets a host header containing the agent’s hostname or IP address on all events.
+Interceptor| Morphline| Filters events through a Morphline configuration file. Useful for conditionally dropping events or adding headers based on pattern matching or content extraction.
+Interceptor| Regex extractor| Sets headers extracted from the event body as text using a specified regular expression.
+Interceptor| Regex filtering| Includes or excludes events by matching the event body as text against a specified regular
+expression.
+Interceptor| Static| Sets a fixed header and value on all events.
+Interceptor| Timestamp| Sets a timestamp header containing the time in milliseconds at which the agent processes the event.
+Interceptor| UUID| Sets an id header containing a universally unique identifier on all events. Useful for later deduplication.
