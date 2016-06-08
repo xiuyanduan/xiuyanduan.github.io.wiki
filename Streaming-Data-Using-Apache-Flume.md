@@ -1,0 +1,1 @@
+使用一个中间系统将数据传到HDFS和类似的存储系统中是很普遍的情况。有许多这样的系统，比如Apache Flume, Apache Kafka,Facebook’s Scribet等等，能完成这种功能。
