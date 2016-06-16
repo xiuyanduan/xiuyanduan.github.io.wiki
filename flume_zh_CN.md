@@ -89,6 +89,9 @@ Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中�
 
 ## Batching（定量？）
 
+为了提高效率，Flume尽可能尝试批量处理事件的事务，而不是一个一个处理。批量处理提高了file channel的性能，因为每个事务写入到本地磁盘并且调用**fsync**
+
+批量处理的大小由组件决定，并在许多情况下可配置，例如，*spooling*目录会100行批量读取文件（可以通过修改batchSize属性设置）。类似的，*Avro sink*在将事件通过RPC发送之前试图读取100个来自*channel*的事件，尽管
 
 
 # The HDFS Sink
