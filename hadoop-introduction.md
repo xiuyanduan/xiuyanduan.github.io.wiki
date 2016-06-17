@@ -40,16 +40,16 @@ datanode是文件系统的工作节点。它们根据需要存储并检索数据
 
 ## Avro
 
-Apache Avro是一个独立于编程语言的数据序列化系统，旨在解决Hadoop中Writable类型的不足：缺乏语言的可移植性。
+[Apache Avro](http://avro.apache.org/)是一个独立于编程语言的数据序列化系统，旨在解决Hadoop中Writable类型的不足：缺乏语言的可移植性。
 
 ## Hive
 
-Hive的设计目的是让精通SQL技能（但Java编程技能相对较弱）的分析师能够对Facebook存放在HDFS中的大规模数据集执行查询。目前，Hive已经是一个成功的Apache项目，很多组织把它用途一个通用的、可伸缩的数据处理平台。
+[Hive](http://hive.apache.org/)的设计目的是让精通SQL技能（但Java编程技能相对较弱）的分析师能够对Facebook存放在HDFS中的大规模数据集执行查询。目前，Hive已经是一个成功的Apache项目，很多组织把它用途一个通用的、可伸缩的数据处理平台。
 
 ## HBase
 
-HBase是一个在HDFS上开发的面向列的分布式数据库，如果需要实时地随机访问超大规模数据集，就可以使用HBase
+[HBase](http://hbase.apache.org/)是一个在HDFS上开发的面向列的分布式数据库，如果需要实时地随机访问超大规模数据集，就可以使用HBase
 
 ## Sqoop
 
-Sqoop允许用户将数据从结构化存储器抽取到Hadoop中，用于进一步的处理。抽取出的数据可以被MapReduce程序使用，也可以被其他类似于Hive的工具使用。（甚至可以使用Sqoop将数据从数据库转移到HBase）一旦生成最终的分析结果，Sqoop便可以将这些结果导回数据存储器，供其他客户端使用。
+[Sqoop](http://sqoop.apache.org/)允许用户将数据从结构化存储器抽取到Hadoop中，用于进一步的处理。抽取出的数据可以被MapReduce程序使用，也可以被其他类似于Hive的工具使用。（甚至可以使用Sqoop将数据从数据库转移到HBase）一旦生成最终的分析结果，Sqoop便可以将这些结果导回数据存储器，供其他客户端使用。
