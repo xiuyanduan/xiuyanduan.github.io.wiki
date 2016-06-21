@@ -18,30 +18,25 @@
 Flume 1.7.0-SNAPSHOT User Guide
 ======================================
 
-简介 
+Introduction
 ============
 
-概述
+Overview
 --------
 
-Apache Flume是一个分布式，可依赖，可靠
-Apache Flume is a distributed, reliable, and available system for efficiently
-collecting, aggregating and moving large amounts of log data from many
-different sources to a centralized data store.
+Apache Flume是一个分布式，可靠，可依赖的系统，用来从许多不同源高效收集，聚合并传输大量日志数据到一个集中的数据存储。
 
-The use of Apache Flume is not only restricted to log data aggregation.
-Since data sources are customizable, Flume can be used to transport massive quantities
-of event data including but not limited to network traffic data, social-media-generated data,
-email messages and pretty much any data source possible.
+Apache Flume的用途不仅仅限制在日志数据聚合。由于数据源是可定制的，Flume能够用于传输大量事件数据包括但不限于网络传输数据，社交媒体产生的数据，邮件消息和其它许多可能的源数据。
 
-Apache Flume is a top level project at the Apache Software Foundation.
+Apache Flume是Apache Software Foundation的一个顶级项目。
 
-There are currently two release code lines available, versions 0.9.x and 1.x.
+目前有两个release版本，0.9.x and 1.x。
 
-Documentation for the 0.9.x track is available at
+
+0.9.x的文档参考
 `the Flume 0.9.x User Guide <http://archive.cloudera.com/cdh/3/flume/UserGuide/>`_.
 
-This documentation applies to the 1.4.x track.
+本文档适用于1.4.x及以上
 
 New and existing users are encouraged to use the 1.x releases so as to
 leverage the performance improvements and configuration flexibilities available
