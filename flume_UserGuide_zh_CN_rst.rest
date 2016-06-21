@@ -18,12 +18,13 @@
 Flume 1.7.0-SNAPSHOT User Guide
 ======================================
 
-Introduction
+简介 
 ============
 
-Overview
+概述
 --------
 
+Apache Flume是一个分布式，可依赖，可靠
 Apache Flume is a distributed, reliable, and available system for efficiently
 collecting, aggregating and moving large amounts of log data from many
 different sources to a centralized data store.
