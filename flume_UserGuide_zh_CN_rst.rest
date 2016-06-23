@@ -1,4 +1,4 @@
-.. Licensed to the Apache Software Foundation (ASF) under one or more
+
    contributor license agreements.  See the NOTICE file distributed with
    this work for additional information regarding copyright ownership.
    The ASF licenses this file to You under the Apache License, Version 2.0
@@ -24,7 +24,6 @@ Introduction
 Overview
 --------
 
-Apache Flume是一个分布式，可靠，可依赖的系统，用来从许多不同源高效收集，聚合并传输大量日志数据到一个集中的数据存储。
 
 Apache Flume的用途不仅仅限制在日志数据聚合。由于数据源是可定制的，Flume能够用于传输大量事件数据包括但不限于网络传输数据，社交媒体产生的数据，邮件消息和其它许多可能的源数据。
 
@@ -38,49 +37,39 @@ Apache Flume是Apache Software Foundation的一个顶级项目。
 
 本文档适用于1.4.x及以上
 
-New and existing users are encouraged to use the 1.x releases so as to
-leverage the performance improvements and configuration flexibilities available
-in the latest architecture.
+新用户推荐使用1.x版本，能够发挥最新架构的性能提升和灵活的可配置性。
 
 
-System Requirements
+
+系统要求
 -------------------
 
-#. Java Runtime Environment - Java 1.6 or later (Java 1.7 Recommended)
-#. Memory - Sufficient memory for configurations used by sources, channels or sinks
-#. Disk Space - Sufficient disk space for configurations used by channels or sinks
-#. Directory Permissions - Read/Write permissions for directories used by agent
+#. Java运行环境 - Java 1.6或更高版本 (推荐Java 1.7)
+#. 内存 - 足够的内存用于配置sources, channels和sinks
+#. 磁盘空间 -足够的磁盘用于配置channels和sinks
+#. 目录权限 - agent有读/写目录的权限
 
-Architecture
+架构
 ------------
 
-Data flow model
+数据流模式
 ~~~~~~~~~~~~~~~
 
-A Flume event is defined as a unit of data flow having a byte payload and an
-optional set of string attributes. A Flume agent is a (JVM) process that hosts
-the components through which events flow from an external source to the next
-destination (hop).
+一个Flume event(以下翻译为事件)是一个数据流单元，有一个字节的有效载荷和一个可选字符串属性的设置。一个Flume agent是一个JVM进程，承载了外部源到下一个目的地的事件流的组件。
+
 
 .. figure:: images/UserGuide_image00.png
    :align: center
    :alt: Agent component diagram
 
-A Flume source consumes events delivered to it by an external source like a web
-server. The external source sends events to Flume in a format that is
-recognized by the target Flume source. For example, an Avro Flume source can be
-used to receive Avro events from Avro clients or other Flume agents in the flow
-that send events from an Avro sink. A similar flow can be defined using
-a Thrift Flume Source to receive events from a Thrift Sink or a Flume
-Thrift Rpc Client or Thrift clients written in any language generated from
-the Flume thrift protocol.When a Flume source receives an event, it
-stores it into one or more channels. The channel is a passive store that keeps
-the event until it's consumed by a Flume sink. The file channel is one example
--- it is backed by the local filesystem. The sink removes the event
-from the channel and puts it into an external repository like HDFS (via Flume
-HDFS sink) or forwards it to the Flume source of the next Flume agent (next
-hop) in the flow. The source and sink within the given agent run asynchronously
-with the events staged in the channel.
+
+一个Flume source（源）将从外部源（例如一个web服务器）传来的事件处理掉。外部源将事件使用一种
+目标Flume源可识别的格式传输到Flume。例如，一个Avro Flume source可以用来从Avro客户端或其它Flume
+agents以流的形式接收Avro事件，这些事件来自于一个Avro sink。一个相似的流可以定义一个Thrift Flume Source
+接收从Thrift Sink或一个Flume Thrift Rpc客户端，或基于Flume thrift协议使用任何语言编写的Thrift客户端
+当一个Flume源接收一个事件，将其存储在一个或多个channels中。channel是一个被动存储，在一个Flume sink处理于事件之前存放事件。
+file channel是一个例子——支持本地文件系统。sink将事件从channel中删除，并将其放入一个额外的库例如HDFS（通过Flume HDFS sink）
+，继续以流的行式向前传送到下一个Flume agent（下一条介绍）的Flume source。在给定的agent中，source和sink是以异步的方式运行，事件存放于channel。
 
 Complex flows
 ~~~~~~~~~~~~~
