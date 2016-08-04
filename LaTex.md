@@ -7,23 +7,39 @@
 \setCJKmainfont{SimHei} %设置默认中文字体黑体
 \setmainfont{Times New Roman} %设置英文字体
 \begin{document}
-\pagestyle{empty}
-\color{ColorName}
-\begin{figure}[h!]%
+\pagestyle{empty}   % 去掉页码
+\color{ColorName}   % 使用上文定义的字体颜色
+\begin{figure}[h!]  % 插入图片
 \vspace{17.634mm}\hspace*{54.314mm}
-\includegraphics[width=16.3977cm]{title.jpg}%
+\includegraphics[width=10.3977cm]{title.jpg}%
 \end{figure}
 \vspace*{1cm}\hspace*{61.868mm}\Huge {易感基因检测健康报告}
 
-\vspace*{3cm}\hspace*{45.158mm}\normalsize {姓\hspace{8mm}名:}\hspace*{5cm}\normalsize {样本编号：:}
+\vspace*{1cm}\hspace*{45.158mm}\normalsize {姓\hspace{8mm}名:}\hspace*{5cm}\normalsize {样本编号：}
 
-\vspace*{1cm}\hspace*{45.158mm}\normalsize {性\hspace{8mm}别:}\hspace*{5cm}\normalsize {采样日期：:}
+\vspace*{1cm}\hspace*{45.158mm}\normalsize {性\hspace{8mm}别:}\hspace*{5cm}\normalsize {采样日期：}
 
-\vspace*{1cm}\hspace*{45.158mm}\normalsize {出生日期:}\hspace*{5cm}\normalsize {接受日期：:}
+\vspace*{1cm}\hspace*{45.158mm}\normalsize {出生日期:}\hspace*{5cm}\normalsize {接受日期：}
 
-\vspace*{1cm}\hspace*{45.158mm}\normalsize {样本类型:}\hspace*{5cm}\normalsize {报告日期：:}
-\clearpage
-\newgeometry{left=28.387mm}
+\vspace*{1cm}\hspace*{45.158mm}\normalsize {样本类型:}\hspace*{5cm}\normalsize {报告日期：}
+\begin{figure}[htbp]  % 插入图片
+\centering
+\vspace*{7.934mm}\hspace*{39.479mm}
+\includegraphics[width=53.683mm]{jjk.jpg}%
+\end{figure}
+%\clearpage
+\newgeometry{left=28.387mm,top=0mm}
+\begin{figure}[!ht]  % 插入图片
+\vspace*{14.232mm}\hspace*{-28.387mm}
+\includegraphics[width=181.992mm]{top2.jpg}%
+\end{figure}
+\begin{figure}[!ht]  % 插入图片
+\hspace*{0.7mm}
+\includegraphics[width=9.259mm]{green.jpg}%
+\end{figure}
+\huge \begin{flushleft}{尊敬的}
+\end{flushleft}
+~\\~\\
 \normalsize {感谢您选择记健康DNA CORE易感基因检测产品。该检测涵盖了中国人群多发的8大类、50余项重大疾病和慢性疾病相关的重要且有价值的健康风险信息，包括24种肿瘤和26种慢性病，如心脑血管疾病、呼吸系统疾病、消化系统疾病等。\\
 ~\\
 我们的目标是帮助您了解自己的内在患病风险，科学地干预和预防疾病的发生，助您享受一个健康的人生。\\
