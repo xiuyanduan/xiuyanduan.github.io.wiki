@@ -1,3 +1,9 @@
+1. using `PyLaTex` to generate `tex` file
+
+2. compiled by `xelatex` to generate PDF
+
+3. merge PDFs by `pdftk`
+
 # install texlive
 ## ubuntu
 ```bash
@@ -86,3 +92,6 @@ from pylatex import Command
 #doc.preamble.append(Command('newcommand\\username',arguments=username))
 ```
 [issue](https://github.com/JelteF/PyLaTeX/issues/128)
+# merge PDF
+using `pdftk`
+Ref: [http://seisman.info/introduction-to-pdftk.html](http://seisman.info/introduction-to-pdftk.html)
