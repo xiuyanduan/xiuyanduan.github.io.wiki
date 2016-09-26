@@ -25,4 +25,7 @@ Backup of the xiuyanduan.github.io.
 1. [[http-POST-sentEmail-by-django|http-POST-sentEmail-by-django]]
 1. [[deploy-gitlab-by-Docker|deploy-gitlab-by-Docker]]
 1. [[elasticsearch-down-for-heap-size]]
+1. [[hadoop cluster setup Chinese]]
+1. [[hadoop cluster setup English]]
+1. [[flume_zh_CN]]
 
