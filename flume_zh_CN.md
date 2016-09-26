@@ -1,7 +1,9 @@
+原创翻译自[Hadoop: The Definitive Guide, 4th Edition](http://shop.oreilly.com/product/0636920033448.do)
+
 Hadoop被设计用来处理很大量的数据。通常认为这些数据已经存储在HDFS，或者可以大量复制。然而，很多系统不满足这些假设。这些系统产生大量的数据流需要使用Hadoop结构化、存储、分析，Apache Flume就是被设计用来做这些工作的。
 
 Flume被设计用来将大量数据驱动的数据传入Hadoop，典型应用场景是使用Flume收集银行web服务器的日志，然后将这些日志聚合到新的汇总文件并传入HDFS处理。通常的传输目的地(在Flume中的sink)是HDFS。然而，Flume足够灵活也能够写入到其他系统，例如HBase和Solr。
-
+<!-- more -->
 为了使用Flume，需要运行Flume *agent*端（下文翻译为客户端），这是一个Java的常驻进程，运行*sources*和*sinks*，连接*channels*。Flume中的*sources*产生*events*（以下翻译为事件）并将它们传送到*channel*，*channel*会存储这些*events*直到它们被送到*sink*中。可以认为*source-channel-sink*结合是一个基本的Flume组成部分。
 
 Flume的安装由收集分布式拓扑结构中运行的客户端组成。处于系统边缘的客户端（例如web服务器）收集数据，转发到负责汇总的客户端，最后存储到最终目的地。指定的*sources*和*sinks*客户端被配置用来运行收集工作，实际上使用Flume就是将这些配置放到一起的实践。本文将描述如何搭建Flume拓扑作为Hadoop生态圈的一部分
@@ -47,6 +49,8 @@ agent1.channels.channel1.type = file
 
 *sink*是一个**logger**，记录事件到输出，它必须和channel（通过**agent1.sinks.sink1.channel property**设置）连接。channel是一个**file**channel，意味着在channel中的事件会永久保存到磁盘中，整个系统的说明如下图所示
 
+![flume_1.JPG](/images/flume_1.JPG)
+
 在运行例子之前，我们需要在本地文件系统上新建spooling目录：
 ```
 mkdir /tmp/spooldir
@@ -78,9 +82,9 @@ spooling目录将文件按行切割来摄取，每行均产生Flume事件。事�
 
 Flume将*source*传送到*channel*中，从*channel*传送到*sink*的过程中使用分享的事务。上文所述的例子中，spooling目录的source文件中的每一行产生了一个事件。只有事务成功提交之后，source才会将文件标记为完成。
 
-类似的，事务也被用在*channel*到*sink*的传输。如果某些原车导致事件不能被记录，事务会回滚，事件会保持在*channel*中，以用于之后的传输。
+类似的，事务也被用在*channel*到*sink*的传输。如果某些原因导致事件不能被记录，事务会回滚，事件会保持在*channel*中，以用于之后的传输。
 
-上文提到的*channel*是一个*file channel*，拥有持久化存储的属性：一量事件被写入到*channel*中，它不会丢失，即使客户端重启。（Flume也提供一个*memory channel*，因为事件存储在内存中，它没有这种特性持久化存储特性，这种*channel*的事件在客户端重启后会丢失。根据不同的应用场景，这也许可接受。相比之下，*memory channel*比*file channel*有更高的吞吐量。
+上文提到的*channel*是一个*file channel*，拥有持久化存储的属性：一旦事件被写入到*channel*中，它不会丢失，即使客户端重启。（Flume也提供一个*memory channel*，因为事件存储在内存中，它没有这种特性持久化存储特性，这种*channel*的事件在客户端重启后会丢失。根据不同的应用场景，这也许可接受。相比之下，*memory channel*比*file channel*有更高的吞吐量。
 
 整体效果上，每个*source*产生的事件都会到达*sink*。注意，每个事件会到达*sink* *至少一次*，这表明，有重复的可能。副本可能由*sources*或*sinks*产生，例如，在客户端重启后，*spooling directory*的*source*会重新发送一个未完成的文件，尽管它们部分已经在重启之前提交到*channel*。重启之后，*logger sink*会重新记录未被提交事务的任何事件。
 
@@ -181,6 +185,8 @@ agent1.channels.channel1b.type = memory
 ```
 关键改变在于source被配置成传输到多个channels，通过将**agent1.sources.source1.channels**设置成一个channel names之间用空格分隔的列表 ，本例中为channel1a和channel1b。现在，传到logger sink（channel1b）的channel是一个memory channel，因为我们仅为了做测试传输日志事件，并不关心客户端重启时丢失的事件。同样和前述例子相同，每个channel配置一个sink，如下图所示：
 
+![flume_2.JPG](/images/flume_2.JPG)
+
 ## Delivery Guarantees（传输保证）
 Flume从spooling directory source到每一个channel使用分离的事务传送定量的事件。在本例中，通过channel传到HDFS sink使用一个事务，另一个事务传送相同的事件量到logger sink的channel。如果这两个事务有任何一个失败了（例如一个channel已满），则事件将从sources中移出，过段时间再重试。
 
@@ -200,6 +206,8 @@ MorphlineSolrSink将fileds从Flume事件提取出来将传输到一个Solr文档
 如果设置大规模Flume客户端？如果有一个客户端在每一个节点产生新的原始数据，到目前为止的配置，任何时刻每个文件都从一个节点持续性写入到HDFS。如果能够将事件从一组节点聚合到一个文件会更好，这样会产生更少更大的文件（伴随着减少HDFS的压力，并且更有效的处理MapReduce）。同样，如果有必要，文件可以更频繁的回滚因为被更大数量的节点提前数据，导致了从一个事件的建立到可提供分析之间的时间间隔。
 
 将Flume客户端事件聚合是由Flume客户端的*tiers*实现的。第一个*tier*收集原始sources（例如web服务器），将它们发送到第二个*tier*的更小的客户端集合，第二*tier*在写入HDFS之前将第一个*tier*的事件聚合。如果source节点足够多，则需要更多的*tiers*
+
+![flume_3.JPG](/images/flume_3.JPG)
 
 *Tiers*使用一个特殊的sink将事件通过网络发送，一个对应的*source*接收事件。*Avro sink*通过*Avro RPC*将事件发送到运行在另一个Flume客户端的*Avro source*。也有一个*Thrift sink*通过*Thrift RPC*与一个*Thrift source*协同做同样的事。
 
@@ -246,6 +254,8 @@ agent2.channels.channel2.dataDirs=/tmp/agent2/file-channel/data
 ```
 如下图所示：
 
+![flume_4.JPG](/images/flume_4.JPG)
+
 每一个客户客户端独立运行，使用相同的**--conf-file**配置文件，但是不同的客户端**--name**变量：
 ```
 % flume-ng agent --conf-file spool-to-hdfs-tiered.properties --name agent1 ...
@@ -263,6 +273,8 @@ Flume使用事务保证每一份定量的事件从一个source传送到一个cha
 # Sink Groups
 
 一个sink组将多个sinks看作一个整体，如下图，用负载均衡做故障转移。如果第二tier不可用，事件会被发送到另一个第二tier，并可不间断的传送到HDFS
+
+![flume_5.JPG](/images/flume_5.JPG)
 
 为了配置一个sink组，客户端**sinkgroups**属性设置sink组的名字，然后sink组列出组内所有的sink，包括sink处理的类型，这决定了处理sink的方式。下例展示两个Avro端点的负载均衡配置
 ```
@@ -318,6 +330,8 @@ agent2.sinks.sink2.hdfs.filePrefix = events-%{host}
 ```
 如下图所示：
 
+![flume_6.JPG](/images/flume_6.JPG)
+
 # Flumey应用整合
 
 一个Avro source是一个接收Flume事件的RPC端点，能够将一个RPC客户端发送事件到端点，嵌入到任何想要将事件介绍到Flume的应用。
@@ -333,17 +347,17 @@ SDK和嵌入客户端更多信息参见官方开发者[文档](http://flume.apac
 上文只使用到少量的Flume组件，它还有更多组件简述如下。参考官方[文档](http://flume.apache.org/FlumeUserGuide.html)获得更多信息。
 
 类别  | 组件| 备注
----|---|---  
-Source | Avro | Listens on a port for events sent over Avro RPC by an Avro sink or the Flume SDK.  
-Sink | Exec | Runs a Unix command (e.g., tail -F/path/to/file) and converts lines read from standard output into events. Note that this source cannot guarantee delivery of events to the channel; see the spooling directory source or the Flume SDK for better alternatives.
-Sink | HTTP| Listens on a port and converts HTTP requests into events using a pluggable handler (e.g., a JSON handler or binary blob handler).
-Sink | JMS | Reads messages from a JMS queue or topic and converts them into events.
-Sink | Netcat | Listens on a port and converts each line of text into an event.
-Sink | Sequence generator | Generates events from an incrementing counter. Useful for testing.
-Sink | Spooling directory | Reads lines from files placed in a spooling directory and converts them into events.
-Sink | Syslog | Reads lines from syslog and converts them into events.
-Sink | Thrift | Listens on a port for events sent over Thrift RPC by a Thrift sink or the Flume SDK.
-Sink | Twitter | Connects to Twitter’s streaming API (1% of the firehose) and converts tweets into events.
+---|---|---
+Source | Avro | Listens on a port for events sent over Avro RPC by an Avro sink or the Flume SDK.
+Source | Exec | Runs a Unix command (e.g., tail -F/path/to/file) and converts lines read from standard output into events. Note that this source cannot guarantee delivery of events to the channel; see the spooling directory source or the Flume SDK for better alternatives.
+Source | HTTP| Listens on a port and converts HTTP requests into events using a pluggable handler (e.g., a JSON handler or binary blob handler).
+Source | JMS | Reads messages from a JMS queue or topic and converts them into events.
+Source | Netcat | Listens on a port and converts each line of text into an event.
+Source | Sequence generator | Generates events from an incrementing counter. Useful for testing.
+Source | Spooling directory | Reads lines from files placed in a spooling directory and converts them into events.
+Source | Syslog | Reads lines from syslog and converts them into events.
+Source | Thrift | Listens on a port for events sent over Thrift RPC by a Thrift sink or the Flume SDK.
+Source | Twitter | Connects to Twitter’s streaming API (1% of the firehose) and converts tweets into events.
 Sink | Avro | Sends events over Avro RPC to an Avro source.
 Sink | Elasticsearch| Writes events to an Elasticsearch cluster using the Logstash format.
 Sink | File roll | Writes events to the local filesystem.
