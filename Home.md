@@ -28,4 +28,6 @@ Backup of the xiuyanduan.github.io.
 1. [[hadoop cluster setup Chinese]]
 1. [[hadoop cluster setup English]]
 1. [[flume_zh_CN]]
+1. [[generate tex by PyLaTex]]
+1. [[set api gateway using kong]]
 
