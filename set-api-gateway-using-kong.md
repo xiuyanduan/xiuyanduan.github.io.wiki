@@ -1,7 +1,7 @@
 
  
 
-开源软件[kong](http://getkong.org)已可实现api gateway，即作为api网关，转发至后端各api，可以减少后端api认证，访问次数限制等的开发，减少端口暴露。，该软件主要由`Lua`和`nginx`实现，后端数据库连接可选`Cassandra`和`PostgreSQL`
+开源软件[kong](http://getkong.org)已可实现api gateway，即作为api网关，转发至后端各api，可以减少后端api认证，访问次数限制等的开发，减少端口暴露。该软件主要由`Lua`和`nginx`实现，后端数据库连接可选`Cassandra`和`PostgreSQL`
 
 本文测试环境[kong](http://getkong.org)连接的为本机的`Cassandra`（注:`kong`版本为`0.9.0`,`Cassandra`版本为`2.2.7`。`kong`目前仅支持`2.1`,`2.2`版本的`Cassandra`，参见[issue](https://github.com/Mashape/kong/issues/1524)）
 
