@@ -1,10 +1,13 @@
 
  
-[kong](http://getkong.org)
 
-各位好，经测试开源软件[kong](http://getkong.org)已可满足之前提到的基本需求，并已在`10.10.10.52`上安装运行，该软件主要由`Lua`和`nginx`实现，后端数据库连接可选`Cassandra`和`PostgreSQL`，测试环境连接的为`10.10.10.52`本机的`Cassandra`（注:`kong`版本为`0.9.0`,`Cassandra`版本为`2.2.7`。`kong`目前仅支持`2.1`,`2.2`版本的`Cassandra`，参见[issue](https://github.com/Mashape/kong/issues/1524)）
+开源软件[kong](http://getkong.org)已可实现api gateway，即作为api网关，转发至后端各api，可以减少后端api认证，访问次数限制等的开发，减少端口暴露。，该软件主要由`Lua`和`nginx`实现，后端数据库连接可选`Cassandra`和`PostgreSQL`
 
-以下简介使用方式，更多详情请参考官网[文档](https://getkong.org/docs/)
+本文测试环境[kong](http://getkong.org)连接的为本机的`Cassandra`（注:`kong`版本为`0.9.0`,`Cassandra`版本为`2.2.7`。`kong`目前仅支持`2.1`,`2.2`版本的`Cassandra`，参见[issue](https://github.com/Mashape/kong/issues/1524)）
+
+<!-- more -->
+
+[kong](http://getkong.org)安装在l`10.10.10.52`
 
 启动`kong`后，默认新增两个端口`8000`(用来转发api)`8001`(用来设置)
 以下示例如何将发送到`http://10.10.10.52:8000`的api转发至`http://10.10.10.37`
