@@ -1,5 +1,3 @@
-# set api gateway using kong
-
 开源软件[kong](http://getkong.org)可实现api gateway，即作为api网关，转发至后端各api，可以减少后端api认证，访问
 次数限制等的开发，减少端口暴露。该软件主要由`Lua`和`nginx`实现，后端数据库连接可选`Cassandra`和`PostgreSQL`
 
