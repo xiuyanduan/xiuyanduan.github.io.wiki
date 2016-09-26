@@ -4,6 +4,7 @@
 本文环境`kong`连接的为本机的`Cassandra`（注:`kong`版本为`0.9.0`,`Cassandra`版本为`2.2.7`。`kong`目前
 仅支持`2.1`,`2.2`版本的`Cassandra`，参见[issue](https://github.com/Mashape/kong/issues/
 1524)）
+<!-- more -->
 
 `kong`测试环境搭ip为`10.10.10.52`
 
