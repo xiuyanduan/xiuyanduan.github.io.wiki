@@ -1,3 +1,5 @@
+# 装饰器定义
+
 装饰器背后的主要动机源自Python面向对象编程。装饰品是在函数调用之上的装饰，装饰品语法以`@`开头，接着是装饰器函数的名字和可选的参数 ，紧跟着装饰器声明的是被修饰的函数和装饰函数的可选参数，看起来会是这样：
 
 ```python
@@ -21,6 +23,9 @@ class Myclass(object):
     def staticFoo():
         :
 ```
+
+# 装饰器堆叠
+
 此外，装饰器可以像函数调用一样“堆叠”起来，下例使用了多个装饰器
 ```python
 @deco2
@@ -42,3 +47,29 @@ def foo():
     :
 ```
 与`foo=g(f(foo))`相同
+
+# 有参数和无参数的装饰器
+
+没有参数的情况，一个装饰器如：
+```python
+@deco
+def foo():pass
+```
+非常地直接，相当于`foo = foo(deco)`
+带参数的装饰器`decomaker():`
+```python
+@decomaker(deco_args)
+def foo():pass
+```
+需要自己返回以函数作为参数的装饰器。`decomaker()`用`deco_args`做了些事并返回函数对象，而该函数对象正是以`foo`作为其参数的装饰器。
+```python
+foo = decomaker(deco_args)(foo)
+```
+以下为含有多个装饰器的例子，其中的一个装饰器带有一个参数：
+```python
+@deco1(deco_arg)
+@deco2
+def func(): pass
+```
+等价于
+`func = deco1(deco_arg)(deco2(func))`
