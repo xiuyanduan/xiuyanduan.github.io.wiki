@@ -107,3 +107,64 @@ ansible_ssh_private_key_file|*none*|SSH private key to use for SSH authenticatio
 ansible_shell_type|sh|Shell to use for commands
 ansible_python_interpreter|*/usr/bin/python*|Pyhton interpreter on host
 ansible_*_interpreter|*none*|Like ansible_python_interpreter for other languages
+
+## The Interface for a Dynamic Inventory Script
+An Ansible dynamic inventory script must support two command-line flags:
+* --host=<hostname> for showing host details
+* --list for listing groups
+
+## Adding Entries at Runtime with add_host and group_by
+
+### add_by
+The *add_host* module adds a host to the inventory. This module is useful if you’re using Ansible to provision new virtual machine instances inside of an infrastructure- as-a-service cloud.
+
+### group_by
+Use the *ansible_distribution* fact to group hosts by Linux distribution(e.g., Ubuntu, CentOS)
+```yaml
+- name: create groups based on Linux distribution
+  group_by: key={{ ansible_distribution }}
+```
+Example. Creating ad-hoc（点对点） groups based on Linux distribution
+```yaml
+- name: group hosts by distribution
+  hosts: myhosts
+  gather_facts: True
+  tasks:
+   - name: create groups based on distro
+     group_by: key={{ ansible_distribution }}
+- name: do something to Ubuntu hosts
+  hosts: Ubuntu
+  tasks:
+   - name: install htop
+     apt: name=htop
+   # ...
+- name: do something to CentOS hosts
+  hosts: CentOS
+  tasks:
+   - name: install htop
+     yum: name=htop
+   # ...
+```
+# Variables and Facts
+## Defining Variables in Playbooks
+The simplest way to define variables is to put a *vars* section in your playbook with the names and values of variables. 
+```yaml
+vars:
+  key_file: /etc/nginx/ssl/nginx.key
+  cert_file: /etc/nginx/ssl/nginx.crt
+  conf_file: /etc/nginx/sites-available/default
+  server_name: localhost
+```
+Ansible also allows you to put variables into one or more files, using a section called *vars_files*.
+```yaml
+vars_files:
+ - nginx.yml
+```
+The *nginx.yml* file would look like:
+```
+key_file: /etc/nginx/ssl/nginx.key
+cert_file: /etc/nginx/ssl/nginx.crt
+conf_file: /etc/nginx/sites-available/default
+server_name: localhost
+```
+## Registering Variables
