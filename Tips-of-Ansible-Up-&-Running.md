@@ -94,3 +94,16 @@ the JSON equivalent of [*web-notls.yml*](https://github.com/lorin/ansiblebook/bl
   }
 ]
 ```
+# Inventory: Describing Your Servers
+## Behavioral Inventory Parameters
+Name|Default|Description
+---|---|---
+ansible_ssh_host|name of host|Hostname or IP address to SSH to
+ansible_ssh_port|22|Port to SSH to
+ansible_ssh_user|root|User to SSH to
+ansible_ssh_pass|*none*|Password to use for SSH authentication
+ansible_connection|smart|How Ansible will connect to host
+ansible_ssh_private_key_file|*none*|SSH private key to use for SSH authentication
+ansible_shell_type|sh|Shell to use for commands
+ansible_python_interpreter|*/usr/bin/python*|Pyhton interpreter on host
+ansible_*_interpreter|*none*|Like ansible_python_interpreter for other languages
