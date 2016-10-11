@@ -94,6 +94,42 @@ the JSON equivalent of [*web-notls.yml*](https://github.com/lorin/ansiblebook/bl
   }
 ]
 ```
+## Handlers
+Handlers are one of the conditional forms that Ansible supports. A handler is similar to a task, but it runs only if it has been notified by a task. A task will fire the notifica‐ tion if Ansible recognizes that the task has changed the state of the system.
+[*web-tls.yml*](https://github.com/lorin/ansiblebook/blob/master/ch02/playbooks/web-tls.yml)
+```yaml
+---
+- name: Configure webserver with nginx and tls
+  hosts: webservers
+  sudo: True
+  vars:
+    key_file: /etc/nginx/ssl/nginx.key
+    cert_file: /etc/nginx/ssl/nginx.crt
+    conf_file: /etc/nginx/sites-available/default
+    server_name: localhost
+  tasks:
+    - name: Install nginx
+      apt: name=nginx update_cache=yes cache_valid_time=3600
+    - name: create directories for TLS certificates
+      file: path=/etc/nginx/ssl state=directory
+    - name: copy TLS key
+      copy: src=files/nginx.key dest={{ key_file }} owner=root mode=0600
+      notify: restart nginx
+    - name: copy TLS certificate
+      copy: src=files/nginx.crt dest={{ cert_file }}
+      notify: restart nginx
+    - name: copy nginx config file
+      template: src=templates/nginx.conf.j2 dest={{ conf_file }}
+      notify: restart nginx
+    - name: enable configuration
+      file: dest=/etc/nginx/sites-enabled/default src={{ conf_file }} state=link
+      notify: restart nginx
+    - name: copy index.html
+      template: src=templates/index.html.j2 dest=/usr/share/nginx/html/index.html mode=0644
+  handlers:
+    - name: restart nginx
+      service: name=nginx state=restarted
+```
 # Inventory: Describing Your Servers
 ## Behavioral Inventory Parameters
 Name|Default|Description
