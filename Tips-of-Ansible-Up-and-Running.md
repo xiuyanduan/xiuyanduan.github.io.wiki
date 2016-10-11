@@ -225,3 +225,52 @@ Ansible also provides an additional mechanism for associating facts with a host.
 * In JSON format
 * An executable that takes no arguments and outputs JSON on standard out
 [http://docs.ansible.com/ansible/playbooks_variables.html#local-facts-facts-d](http://docs.ansible.com/ansible/playbooks_variables.html#local-facts-facts-d)
+
+# Deploying Mezzanine with Ansible
+## Listing Tasks in a Playbook
+```bash
+$ ansible-playbook --list-tasks mezzanine.yml
+```
+## Using Iteration(with_items) to Install Multiple Packages
+```yaml
+- name: install apt packages
+  apt: pkg={{ item }} update_cache=yes cache_valid_time=3600
+  sudo: True
+  with_items:
+    - git
+    - libjpeg-dev
+    - libpq-dev
+    - memcached
+   #- ...
+```
+equal to below:
+```yaml
+- name: install git
+  apt: pkg=git
+- name: install libjpeg-dev
+  apt: pkg=libjpeg-dev
+# ...
+```
+## Installing Packages into a virtualenv
+```yaml
+- name: install required python packages
+  pip: name={{ item }} virtualenv={{ venv_path }}
+  with_items:
+    - gunicorn
+    - setproctitle
+```
+directory of *requirements* is in remote host(client host)，也可以写成virtualenv路径的相对路径
+```yaml
+- name: install requirements.txt
+  pip: requirements={{ proj_path }}/{{ reqs_path }} virtualenv={{ venv_path }}
+```
+## Complex Arguments in Tasks
+```yaml
+- name: python packages
+  pip: name={{ item.name }} version={{ item.version }} virtualenv={{ venv_path }}
+  with_items:
+    - {name: mezzanine, version: 3.1.10 }
+    - {name: gunicorn, version: 19.1.1 }
+    - {name: setproctitle, version: 1.1.8 }
+    - {name: south, version: 1.0.1 }
+```
