@@ -168,3 +168,24 @@ conf_file: /etc/nginx/sites-available/default
 server_name: localhost
 ```
 ## Registering Variables
+```yaml
+- name: capture output of id command
+  command: id -un
+  register: login
+- debug: msg="Logged in as user {{ login.stdout }}"
+```
+## Facts
+### Viewing All Facts Associated with a Server
+```bash
+$ ansible server1 -m setup
+```
+### Viewing a Subset of Facts
+```bash
+$ ansible web -m setup -a 'filter=ansible_eth*'
+```
+### Local Facts
+Ansible also provides an additional mechanism for associating facts with a host. You can place one or more files on the host machine in the */etc/ansible/facts.d* directory. Ansible will recognize the file if it’s:
+* In *.ini* format
+* In JSON format
+* An executable that takes no arguments and outputs JSON on standard out
+[http://docs.ansible.com/ansible/playbooks_variables.html#local-facts-facts-d](http://docs.ansible.com/ansible/playbooks_variables.html#local-facts-facts-d)
