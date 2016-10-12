@@ -295,3 +295,12 @@ $ ansible-vault encrypt secrets.yml
 $ ansible-vault decrypt secrets.yml
 
 ```
+# Roles:Scaling Up Playbooks
+## Basic Structure of a Role
+*roles/database/tasks/main.yml*    Tasks
+*roles/database/files/*    Holds files to be uploaded to hosts
+*roles/database/templates/*    Holds Jinja2 template files
+*roles/database/handlers/main.yml*    Handlers
+*roles/database/vars/main.yml*    Variables that shouldn't be overridden
+*roles/database/defaults/main.yml*    Default variables that can be overridden
+*roles/database/meta/main.yml*    Dependency information about a role
