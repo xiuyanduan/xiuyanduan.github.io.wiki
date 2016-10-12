@@ -297,7 +297,8 @@ $ ansible-vault decrypt secrets.yml
 ```
 # Roles:Scaling Up Playbooks
 ## Basic Structure of a Role
-*roles/database/tasks/main.yml*    Tasks
+*roles/database/tasks/main.yml*    
+Tasks
 
 *roles/database/files/*    Holds files to be uploaded to hosts
 
