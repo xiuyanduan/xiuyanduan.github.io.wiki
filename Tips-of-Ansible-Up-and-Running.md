@@ -274,3 +274,16 @@ directory of *requirements* is in remote host(client host)，也可以写成virt
     - {name: setproctitle, version: 1.1.8 }
     - {name: south, version: 1.0.1 }
 ```
+# Complex Playbooks
+## Running a Task on a Machine Other Than the Host
+*delegate_to*
+```yaml
+- name: enable alerts for web servers
+  hosts: web
+  tasks:
+    - name: enable alerts
+      nagios: action=enable_alerts service=web host={{ inventory_hostname }}
+      delegate_to: nagios.example.com
+```
+In this example, Ansible would execute the nagios task on nagios.example.com, but the inventory_hostname variable referenced in the play would evaluate to the web host.
+
