@@ -287,3 +287,11 @@ directory of *requirements* is in remote host(client host)，也可以写成virt
 ```
 In this example, Ansible would execute the nagios task on nagios.example.com, but the inventory_hostname variable referenced in the play would evaluate to the web host.
 
+## Encrypting Sensitive Data with Vault
+```bash
+$ ansible-vault encrypt secrets.yml
+```
+```bash
+$ ansible-vault decrypt secrets.yml
+
+```
