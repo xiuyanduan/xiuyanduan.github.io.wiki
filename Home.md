@@ -31,3 +31,4 @@ Backup of the xiuyanduan.github.io.
 1. [[generate tex by PyLaTex]]
 1. [[set api gateway using kong]]
 1. [[Tips of Ansible Up and Running]]
+1. [[Python decorator notes]]
