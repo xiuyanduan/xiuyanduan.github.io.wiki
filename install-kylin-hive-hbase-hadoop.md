@@ -290,3 +290,18 @@ cp /opt/apache-hive-2.1.1-bin/conf/hive-default.xml.template /opt/apache-hive-2.
     </description>
   </property>
 ```
+```
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>com.mysql.jdbc.Driver</value>
+    <!--<value>org.apache.derby.jdbc.EmbeddedDriver</value>-->
+    <description>Driver class name for a JDBC metastore</description>
+  </property>
+```
+```
+  <property>
+    <name>javax.jdo.option.ConnectionUserName</name>
+    <value>hive</value>
+    <description>Username to use against metastore database</description>
+  </property>
+```
