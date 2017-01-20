@@ -222,6 +222,7 @@ ROW                                COLUMN+CELL
 mysql> create database hive;
 mysql> grant all privileges on hive.* to hive@'%' identified by 'hive';
 ```
+此处使用的数据库及用户，密码，均设为hive，hive的核心配置文件会使用到此处的配置
 ## 修改环境变量
 在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
 ```
@@ -303,5 +304,21 @@ cp /opt/apache-hive-2.1.1-bin/conf/hive-default.xml.template /opt/apache-hive-2.
     <name>javax.jdo.option.ConnectionUserName</name>
     <value>hive</value>
     <description>Username to use against metastore database</description>
+  </property>
+```
+```
+<property>
+    <name>hive.querylog.location</name>
+    <value>/opt/hive/iotmp/root</value>
+    <!--<value>${system:java.io.tmpdir}/${system:user.name}</value>-->
+    <description>Location of Hive run time structured log file</description>
+  </property>
+```
+```
+ <property>
+    <name>hive.server2.logging.operation.log.location</name>
+    <value>/opt/hive/iotmp/root/operation_logs</value>
+    <!--<value>${system:java.io.tmpdir}/${system:user.name}/operation_logs</value>-->
+    <description>Top level directory where operation logs are stored if logging functionality is enabled</description>
   </property>
 ```
