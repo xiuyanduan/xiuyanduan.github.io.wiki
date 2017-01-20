@@ -10,10 +10,10 @@
 1. 操作系统使用的为`Ubuntu 14.04.4 LTS`，`java version`为`1.8.0_111`
 1. MySQL使用操作系统自带的tasksel安装，版本号为`5.5.53-0ubuntu0.14.04.1`
 1. 为避免权限问题，以下全部使用`root`用户执行
-1. 各软件包均下载至`/usr/local/src`，为简便起见，均解压至`/usr/local/src`，例如`/usr/local/src/hadoop-2.7.3`
+1. 各软件包均下载至`/usr/local/src`，为简便起见，均解压至`/opt`，例如`/opt/hadoop-2.7.3`
+1. 本文提到的服务器`hostname`为`master.xyduan.com`，也通过域名解析到`master.xyduan.com`，ssh生成的秘钥对已将公钥加入自己的`authorized_keys`，以下截屏涉及到的显示为`root@master`由`PS1`值默认设置决定
 
-# 设置环境变量
-## 设置JAVA相关环境变量
+# 设置JAVA相关环境变量
 1. 下载jdk8，[地址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)，此处以下载`jdk-8u111-linux-x64.tar.gz`为例
 2. 将下载的`jdk-8u111-linux-x64.tar.gz`解压至`/usr/local/jdk1.8.0_111`
 3. 在`/etc/profile`中增加
@@ -24,13 +24,76 @@ export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
 export PATH=${JAVA_HOME}/bin:$PATH
 ```
 执行`source /etc/profile`
-## 设置各软件环境变量
-# HDFS
+
+此时执行`java -version`命令若出现类似以下页面，则java环境安装正常
+```
+root@master:/opt# java -version
+java version "1.8.0_111"
+Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
+Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
+```
+# 安装HDFS
+## 增加环境变量
+`/etc/profile`中增加以下内容，并`source /etc/profile`
 ```shell
 export HADOOP_HOME=/usr/local/src/hadoop-2.7.3
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
 ```
+## 修改配置文件
+### `/opt/hadoop-2.7.3/etc/hadoop/core-site.xml`
+在`<configuration>`中增加以下配置
+```xml
+<property>
+             <name>hadoop.tmp.dir</name>
+             <value>file:/opt/data/hadoop</value>
+             <description>Abase for other temporary directories.</description>
+        </property>
 
 
+<property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+    </property>
+```
+### `/opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml`
+在`<configuration>`中增加以下配置
+```xml
+<property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property>
+<property>
+             <name>dfs.namenode.name.dir</name>
+             <value>file:/opt/tmp/name</value>
+        </property>
+        <property>
+             <name>dfs.datanode.data.dir</name>
+             <value>file:/opt/tmp/data</value>
+        </property>
+```
+### `/opt/hadoop-2.7.3/etc/hadoop/yarn-site.xml`
+在`<configuration>`中增加以下配置
+```xml
+<property>
+             <name>yarn.nodemanager.aux-services</name>
+             <value>mapreduce_shuffle</value>
+</property>
+```
+### `/opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml`
+在`<configuration>`中增加以下配置
+```xml
+<property>
+<name>mapreduce.framework.name</name>
+                <value>yarn</value>
+           </property>
+          <property>
+                  <name>mapreduce.jobhistory.address</name>
+                  <value>master.xyduan.com:10020</value>
+          </property>
+          <property>
+                <name>mapreduce.jobhistory.webapp.address</name>
+                <value>master.xyduan.com:19888</value>
+       </property>
+```
 
