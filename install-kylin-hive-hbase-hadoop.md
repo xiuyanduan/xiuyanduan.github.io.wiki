@@ -58,7 +58,8 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
 2. `/opt/hadoop-2.7.3/etc/hadoop/hadoop-env.sh`中增加`export JAVA_HOME=/usr/local/jdk1.8.0_111`，并`source`
 
 ## 修改配置文件
-### `/opt/hadoop-2.7.3/etc/hadoop/core-site.xml`
+### core-site.xml
+路径`/opt/hadoop-2.7.3/etc/hadoop/core-site.xml`
 在`<configuration>`中增加以下配置
 ```xml
 <property>
@@ -73,7 +74,8 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
         <value>hdfs://localhost:9000</value>
     </property>
 ```
-### `/opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml`
+### hdfs-site.xml
+路径 `/opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml`
 在`<configuration>`中增加以下配置
 ```xml
 <property>
@@ -89,7 +91,8 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
              <value>file:/opt/tmp/data</value>
         </property>
 ```
-### `/opt/hadoop-2.7.3/etc/hadoop/yarn-site.xml`
+### yarn-site.xml
+路径 `/opt/hadoop-2.7.3/etc/hadoop/yarn-site.xml`
 在`<configuration>`中增加以下配置
 ```xml
 <property>
@@ -97,7 +100,8 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
              <value>mapreduce_shuffle</value>
 </property>
 ```
-### `/opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml`
+### mapred-site.xml
+路径 `/opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml`
 在`<configuration>`中增加以下配置
 ```xml
 <property>
