@@ -214,3 +214,79 @@ ROW                                COLUMN+CELL
  row3                              column=cf:c, timestamp=1484897599617, value=value3
 3 row(s) in 0.4040 seconds
 ```
+
+# 安装Hive
+## 新建MySQL数据库及用户
+用于存储Hive元数据
+```
+mysql> create database hive;
+mysql> grant all privileges on hive.* to hive@'%' identified by 'hive';
+```
+## 修改环境变量
+在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
+```
+export HIVE_HOME=/opt/apache-hive-2.1.1-bin
+export HIVE_CONF_DIR=$HIVE_HOME/conf
+export PATH=$HIVE_HOME/bin:$HIVE_HOME/conf:$HIVE_HOME/hcatalog/bin:$HIVE_HOME/hcatalog/sbin:$PATH
+```
+## 修改配置文件
+从模板中复制配置文件为`hive-site.xml`
+```
+cp /opt/apache-hive-2.1.1-bin/conf/hive-default.xml.template /opt/apache-hive-2.1.1-bin/conf/hive-site.xml
+```
+修改以下配置段
+```
+<property>
+    <name>hive.exec.local.scratchdir</name>
+    <value>/opt/hive/iotmp/root</value>
+    <!--<value>${system:java.io.tmpdir}/${system:user.name}</value>-->
+    <description>Local scratch space for Hive jobs</description>
+  </property>
+  <property>
+    <name>hive.downloaded.resources.dir</name>
+    <value>/opt/hive/iotmp/${hive.session.id}_resources</value>
+    <!--<value>${system:java.io.tmpdir}/${hive.session.id}_resources</value>-->
+    <description>Temporary local directory for added resources in the remote file system.</description>
+  </property>
+```
+```
+  <property>
+    <name>javax.jdo.option.ConnectionPassword</name>
+    <value>hive</value>
+    <description>password to use against metastore database</description>
+  </property>
+  <property>
+    <name>hive.metastore.ds.connection.url.hook</name>
+    <value/>
+    <description>Name of the hook to use for retrieving the JDO connection URL. If empty, the value in javax.jdo.option.ConnectionURL is used</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.Multithreaded</name>
+    <value>true</value>
+    <description>Set this to true if multiple threads access metastore through JDO concurrently.</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:mysql://localhost/hive?createDatabaseIfNotExist=true</value>
+    <!--<value>jdbc:derby:;databaseName=metastore_db;create=true</value>-->
+    <description>
+      JDBC connect string for a JDBC metastore.
+      To use SSL to encrypt/authenticate the connection, provide database-specific SSL flag in the connection URL.
+      For example, jdbc:postgresql://myhost/db?ssl=true for postgres database.
+    </description>
+  </property>
+```
+```
+<property>
+    <name>hive.metastore.schema.verification</name>
+    <value>false</value>
+    <!--<value>true</value>-->
+    <description>
+      Enforce metastore schema version consistency.
+      True: Verify that version information stored in is compatible with one from Hive jars.  Also disable automatic
+            schema migration attempt. Users are required to manually migrate schema after Hive upgrade which ensures
+            proper metastore schema migration. (Default)
+      False: Warn if the version information stored in metastore doesn't match with one from in Hive jars.
+    </description>
+  </property>
+```
