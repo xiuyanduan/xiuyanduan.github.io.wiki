@@ -223,6 +223,9 @@ mysql> create database hive;
 mysql> grant all privileges on hive.* to hive@'%' identified by 'hive';
 ```
 此处使用的数据库及用户，密码，均设为hive，hive的核心配置文件会使用到此处的配置
+## 初始化数据库表结构
+选择对应的hive版本号
+`mysql hive -uhive -p < /opt/apache-hive-2.1.1-bin/scripts/metastore/upgrade/mysql/hive-schema-2.1.0.mysql.sql`
 ## 修改环境变量
 在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
 ```
@@ -322,3 +325,19 @@ cp /opt/apache-hive-2.1.1-bin/conf/hive-default.xml.template /opt/apache-hive-2.
     <description>Top level directory where operation logs are stored if logging functionality is enabled</description>
   </property>
 ```
+## 启动hive
+拷贝`mysql-connector-java-5.1.7-bin.jar`至`/opt/apache-hive-2.1.1-bin/lib`中，[链接](https://dev.mysql.com/downloads/connector/j/)
+`hive --service metastore &`
+正常启动后，`jps`会增加`RunJar`
+
+# 安装kylin
+## 修改环境变量
+在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
+```
+export KYLIN_HOME=/opt/apache-kylin-1.6.0-hbase1.x-bin
+export PATH=$PATH:$KYLIN_HOME/bin
+```
+## 启动kylin
+`kylin.sh start`
+## 启动自带例子
+`sample.sh`，web页面重新载入
