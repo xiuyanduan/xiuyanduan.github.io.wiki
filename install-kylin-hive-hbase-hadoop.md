@@ -5,6 +5,8 @@
 * zookeeper-3.4.9.tar.gz
 * apache-hive-2.1.1-bin.tar.gz
 
+<!-- more -->
+
 直接在各官网下载较慢，可使用[中国互联网络信息中心开源镜](http://mirrors.cnnic.cn/apache/)寻找各软件
 
 1. 操作系统使用的为`Ubuntu 14.04.4 LTS`，`java version`为`1.8.0_111`
@@ -14,10 +16,10 @@
 1. 本文提到的服务器`hostname`为`master.xyduan.com`，也通过域名解析到`master.xyduan.com`，ssh生成的秘钥对已将公钥加入自己的`authorized_keys`，以下截屏涉及到的显示为`root@master`由`PS1`值默认设置决定
 
 # 设置JAVA相关环境变量
-1. 下载jdk8，[地址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)，此处以下载`jdk-8u111-linux-x64.tar.gz`为例
+1. 下载jdk8，[地址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)，此处以下载`jdk-8u111-linux-x64.tar.gz`为例
 2. 将下载的`jdk-8u111-linux-x64.tar.gz`解压至`/usr/local/jdk1.8.0_111`
 3. 在`/etc/profile`中增加
-```shell
+```bash
 export JAVA_HOME=/usr/local/jdk1.8.0_111
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
@@ -35,7 +37,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 # 安装HDFS
 ## 增加环境变量
 1. `/etc/profile`中增加以下内容，并`source /etc/profile`
-```shell
+```bash
 export HADOOP_HOME=/opt/hadoop-2.7.3
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
@@ -119,8 +121,8 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
 ```
 ### 启动HDFS
 1. 执行命令`hdfs namenode -format`格式化namenode
-1. 执行`start-all.sh`启动，正常结果使用`jps`命令，会出现以下内容（pid不固定）
-```shell
+1. 执行`start-all.sh`启动，再执行`mr-jobhistory-daemon.sh start historyserver`，正常结果使用`jps`命令，会出现以下内容（pid不固定）
+```bash
 5043 DataNode
 5478 NodeManager
 5372 ResourceManager
@@ -128,4 +130,5 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
 5213 SecondaryNameNode
 4911 NameNode
 ```
-
+3. 能正常访问`http://master.xyduan.com:50070`及`http://master.xyduan.com:8088`
+4. 执行测试mapreduced程序，`hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar pi 5 100`，观察`http://master.xyduan.com:8088`能否正常显示
