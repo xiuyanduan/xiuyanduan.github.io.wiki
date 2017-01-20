@@ -34,12 +34,29 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 ```
 # 安装HDFS
 ## 增加环境变量
-`/etc/profile`中增加以下内容，并`source /etc/profile`
+1. `/etc/profile`中增加以下内容，并`source /etc/profile`
 ```shell
-export HADOOP_HOME=/usr/local/src/hadoop-2.7.3
+export HADOOP_HOME=/opt/hadoop-2.7.3
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
+export HADOOP_MAPARED_HOME=${HADOOP_HOME}
+export HADOOP_COMMON_HOME=${HADOOP_HOME}
+export HADOOP_HDFS_HOME=${HADOOP_HOME}
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export HADOOP_CMD=$HADOOP_HOME/bin/hadoop
+export HADOOP_STREAMING=$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-2.7.1.jar
+export YARN_HOME=${HADOOP_HOME}
+export HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+export HDFS_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+export YARN_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+export PATH=$PATH:$HADOOP_HOME/bin
+export PATH=$PATH:$HADOOP_HOME/sbin
+export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
 ```
+
+2. `/opt/hadoop-2.7.3/etc/hadoop/hadoop-env.sh`中增加`export JAVA_HOME=/usr/local/jdk1.8.0_111`，并`source`
+
 ## 修改配置文件
 ### `/opt/hadoop-2.7.3/etc/hadoop/core-site.xml`
 在`<configuration>`中增加以下配置
@@ -95,5 +112,16 @@ export PATH=$PATH:$HADOOP_HOME/sbin
                 <name>mapreduce.jobhistory.webapp.address</name>
                 <value>master.xyduan.com:19888</value>
        </property>
+```
+### 启动HDFS
+1. 执行命令`hdfs namenode -format`格式化namenode
+1. 执行`start-all.sh`启动，正常结果使用`jps`命令，会出现以下内容（pid不固定）
+```shell
+5043 DataNode
+5478 NodeManager
+5372 ResourceManager
+5756 Jps
+5213 SecondaryNameNode
+4911 NameNode
 ```
 
