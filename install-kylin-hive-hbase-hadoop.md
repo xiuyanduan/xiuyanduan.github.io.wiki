@@ -119,7 +119,9 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
                 <value>master.xyduan.com:19888</value>
        </property>
 ```
-### 启动HDFS
+### slaves
+只写入`localhost`一行
+## 启动HDFS
 1. 执行命令`hdfs namenode -format`格式化namenode
 1. 执行`start-all.sh`启动，再执行`mr-jobhistory-daemon.sh start historyserver`，正常结果使用`jps`命令，会出现以下内容（pid不固定）
 ```bash
@@ -132,3 +134,83 @@ export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib/native
 ```
 3. 能正常访问`http://master.xyduan.com:50070`及`http://master.xyduan.com:8088`
 4. 执行测试mapreduced程序，`hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar pi 5 100`，观察`http://master.xyduan.com:8088`能否正常显示
+
+# 安装ZooKeeper
+## 修改环境变量
+在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
+```
+export ZOOKEEPER=/opt/zookeeper-3.4.9
+export PATH=$PATH:$ZOOKEEPER/bin
+```
+## 修改配置文件 
+将`/opt/zookeeper-3.4.9/conf/zoo.cfg`编辑为以下内容
+```
+tickTime=2000
+initLimit=10
+syncLimit=5
+dataDir=/opt/data/zookeeper
+clientPort=2181
+```
+## 启动zookeeper
+`zkServer.sh start`即可启动，此时`jps`命令会增加`QuorumPeerMain`，通过`zkCli.sh`可进入，并执行`ls /`验证是否正常启动
+
+# 安装HBase
+## 修改环境变量
+在`/etc/profile`中增加以下内容，并执行`source /etc/profile`
+```
+export ZOOKEEPER=/opt/zookeeper-3.4.9
+export PATH=$PATH:$ZOOKEEPER/bin
+```
+在`/opt/hbase-1.2.4/conf/hbase-env.sh`中增加`export JAVA_HOME=/usr/local/jdk1.8.0_111`并`source`
+## 修改配置文件
+路径 `/opt/hbase-1.2.4/conf/hbase-site.xml`，在`<configuration>`中增加以下配置
+```
+<property>
+    <name>hbase.rootdir</name>
+    <value>hdfs://localhost:9000/hbase</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.dataDir</name>
+    <value>/opt/data/zookeeper</value>
+  </property>
+ <property>
+    <name>hbase.cluster.distributed</name>
+    <value>true</value>
+  </property>
+```
+确保`/opt/hbase-1.2.4/conf/regionservers`内容为`localhost`
+## 启动HBase
+1. 执行`start-hbase.sh`，正常启动后`jps`会增加`HMaster`和`HRegionServer`
+1. `hbase shell`进入后，分别执行以下命令，以验证HBase是否正常启动，参见[http://hbase.apache.org/book.html#quickstart](http://hbase.apache.org/book.html#quickstart)
+```
+hbase(main):001:0> create 'test', 'cf'
+0 row(s) in 0.4170 seconds
+
+=> Hbase::Table - test
+```
+```
+hbase(main):002:0> list 'test'
+TABLE
+test
+1 row(s) in 0.0180 seconds
+
+=> ["test"]
+```
+```
+hbase(main):003:0> put 'test', 'row1', 'cf:a', 'value1'
+0 row(s) in 0.0850 seconds
+
+hbase(main):004:0> put 'test', 'row2', 'cf:b', 'value2'
+0 row(s) in 0.0110 seconds
+
+hbase(main):005:0> put 'test', 'row3', 'cf:c', 'value3'
+0 row(s) in 0.0100 seconds
+```
+```
+hbase(main):006:0> scan 'test'
+ROW                                COLUMN+CELL
+ row1                              column=cf:a, timestamp=1484897590018, value=value1
+ row2                              column=cf:b, timestamp=1484897595294, value=value2
+ row3                              column=cf:c, timestamp=1484897599617, value=value3
+3 row(s) in 0.4040 seconds
+```
