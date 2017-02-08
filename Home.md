@@ -32,3 +32,5 @@ Backup of the xiuyanduan.github.io.
 1. [[set api gateway using kong]]
 1. [[Tips of Ansible Up and Running]]
 1. [[Python decorator notes]]
+1. [[install kylin hive hbase hadoop]]
+1. [[kylin saiku mondrian interaction]]
