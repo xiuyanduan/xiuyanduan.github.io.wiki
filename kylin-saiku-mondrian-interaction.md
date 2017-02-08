@@ -13,7 +13,7 @@ An open source software in [https://github.com/mustangore/kylin-mondrian-interac
 
 quote the README.md
 
-> # Kylin und Mondrain Interaction
+> # Kylin and Mondrain Interaction
 Includes patches and jars for Kylin interaction with Mondrian and Saiku.
 ## Pre-installation Requirements
 You should be able to run Kylin, to build and create a [Kylin](http://kylin.incubator.apache.org/) Cube successfully.
