@@ -50,3 +50,4 @@ Have fun!
 Take a look into [Example Folder](/examples).
 
 # get mondrian schema
+mondrian schema workbench download [url](https://sourceforge.net/projects/mondrian/files/schema%20workbench/)
